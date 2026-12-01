@@ -1,0 +1,12 @@
+# outputs of compress.sh / compress.py / decompress.py (cleanup.sh removes them)
+*.compressed.out
+compressed*.out
+restored/
+# samples made by capture_activations.py (made again in a minute; the result folders' data is kept)
+samples/
+samples_*/
+# caches and local builds (the prebuilt libraries in lib/ are kept)
+__pycache__/
+*.pyc
+build/
+.DS_Store

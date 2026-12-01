@@ -1,0 +1,1368 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "model_type": "qwen2",
+ "layers": 28,
+ "hidden_size": 1536,
+ "dtype_computed": "float32",
+ "samples": 100,
+ "tokens_read": 8460,
+ "seed": 0,
+ "stored_as": "little-endian IEEE float32, C order: np.fromfile(file, '<f4').reshape(shape)",
+ "boundary_meaning": "b = 0: the hidden state entering layer 1 (after the word table); b = k: leaving layer k (entering layer k + 1); b = L: after the last layer",
+ "files": [
+  {
+   "boundary": 0,
+   "file": "boundary_00.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 1,
+   "file": "boundary_01.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 2,
+   "file": "boundary_02.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 3,
+   "file": "boundary_03.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 4,
+   "file": "boundary_04.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 5,
+   "file": "boundary_05.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 6,
+   "file": "boundary_06.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 7,
+   "file": "boundary_07.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 8,
+   "file": "boundary_08.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 9,
+   "file": "boundary_09.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 10,
+   "file": "boundary_10.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 11,
+   "file": "boundary_11.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 12,
+   "file": "boundary_12.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 13,
+   "file": "boundary_13.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 14,
+   "file": "boundary_14.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 15,
+   "file": "boundary_15.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 16,
+   "file": "boundary_16.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 17,
+   "file": "boundary_17.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 18,
+   "file": "boundary_18.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 19,
+   "file": "boundary_19.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 20,
+   "file": "boundary_20.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 21,
+   "file": "boundary_21.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 22,
+   "file": "boundary_22.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 23,
+   "file": "boundary_23.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 24,
+   "file": "boundary_24.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 25,
+   "file": "boundary_25.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 26,
+   "file": "boundary_26.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 27,
+   "file": "boundary_27.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  },
+  {
+   "boundary": 28,
+   "file": "boundary_28.f32",
+   "shape": [
+    100,
+    1536
+   ]
+  }
+ ],
+ "prompts": [
+  "Explain the sky in simple words.",
+  "Explain the Moon in simple words.",
+  "Explain volcanoes in simple words.",
+  "Explain photosynthesis in simple words.",
+  "Explain black holes in simple words.",
+  "Explain the French Revolution in simple words.",
+  "Explain Python lists in simple words.",
+  "Explain binary search in simple words.",
+  "Explain the human heart in simple words.",
+  "Explain rainbows in simple words.",
+  "Explain coffee in simple words.",
+  "Explain chess in simple words.",
+  "Explain the Roman Empire in simple words.",
+  "Explain electric cars in simple words.",
+  "Explain honey bees in simple words.",
+  "Explain the Amazon river in simple words.",
+  "Explain prime numbers in simple words.",
+  "Explain jazz in simple words.",
+  "Explain glaciers in simple words.",
+  "Explain the internet in simple words.",
+  "Give three facts about the sky.",
+  "Give three facts about the Moon.",
+  "Give three facts about volcanoes.",
+  "Give three facts about photosynthesis.",
+  "Give three facts about black holes.",
+  "Give three facts about the French Revolution.",
+  "Give three facts about Python lists.",
+  "Give three facts about binary search.",
+  "Give three facts about the human heart.",
+  "Give three facts about rainbows.",
+  "Give three facts about coffee.",
+  "Give three facts about chess.",
+  "Give three facts about the Roman Empire.",
+  "Give three facts about electric cars.",
+  "Give three facts about honey bees.",
+  "Give three facts about the Amazon river.",
+  "Give three facts about prime numbers.",
+  "Give three facts about jazz.",
+  "Give three facts about glaciers.",
+  "Give three facts about the internet.",
+  "Why is the sky important?",
+  "Why is the Moon important?",
+  "Why is volcanoes important?",
+  "Why is photosynthesis important?",
+  "Why is black holes important?",
+  "Why is the French Revolution important?",
+  "Why is Python lists important?",
+  "Why is binary search important?",
+  "Why is the human heart important?",
+  "Why is rainbows important?",
+  "Why is coffee important?",
+  "Why is chess important?",
+  "Why is the Roman Empire important?",
+  "Why is electric cars important?",
+  "Why is honey bees important?",
+  "Why is the Amazon river important?",
+  "Why is prime numbers important?",
+  "Why is jazz important?",
+  "Why is glaciers important?",
+  "Why is the internet important?",
+  "Write a short poem about the sky.",
+  "Write a short poem about the Moon.",
+  "Write a short poem about volcanoes.",
+  "Write a short poem about photosynthesis.",
+  "Write a short poem about black holes.",
+  "Write a short poem about the French Revolution.",
+  "Write a short poem about Python lists.",
+  "Write a short poem about binary search.",
+  "Write a short poem about the human heart.",
+  "Write a short poem about rainbows.",
+  "Write a short poem about coffee.",
+  "Write a short poem about chess.",
+  "Write a short poem about the Roman Empire.",
+  "Write a short poem about electric cars.",
+  "Write a short poem about honey bees.",
+  "Write a short poem about the Amazon river.",
+  "Write a short poem about prime numbers.",
+  "Write a short poem about jazz.",
+  "Write a short poem about glaciers.",
+  "Write a short poem about the internet.",
+  "What is a common misconception about the sky?",
+  "What is a common misconception about the Moon?",
+  "What is a common misconception about volcanoes?",
+  "What is a common misconception about photosynthesis?",
+  "What is a common misconception about black holes?",
+  "What is a common misconception about the French Revolution?",
+  "What is a common misconception about Python lists?",
+  "What is a common misconception about binary search?",
+  "What is a common misconception about the human heart?",
+  "What is a common misconception about rainbows?",
+  "What is a common misconception about coffee?",
+  "What is a common misconception about chess?",
+  "What is a common misconception about the Roman Empire?",
+  "What is a common misconception about electric cars?",
+  "What is a common misconception about honey bees?",
+  "What is a common misconception about the Amazon river?",
+  "What is a common misconception about prime numbers?",
+  "What is a common misconception about jazz?",
+  "What is a common misconception about glaciers?",
+  "What is a common misconception about the internet?"
+ ],
+ "sampled": [
+  {
+   "rank": 1,
+   "source_index": 3518,
+   "compressed_bytes": 73694,
+   "ratio": 0.4136,
+   "prompt": 71,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 2,
+   "source_index": 115,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 2,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 3,
+   "source_index": 218,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 4,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 4,
+   "source_index": 266,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 5,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 5,
+   "source_index": 408,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 8,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 6,
+   "source_index": 566,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 11,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 7,
+   "source_index": 613,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 12,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 8,
+   "source_index": 752,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 15,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 9,
+   "source_index": 949,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 19,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 10,
+   "source_index": 998,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 20,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 11,
+   "source_index": 1044,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 21,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 12,
+   "source_index": 1136,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 23,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 13,
+   "source_index": 1190,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 24,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 14,
+   "source_index": 1243,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 25,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 15,
+   "source_index": 1300,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 26,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 16,
+   "source_index": 1504,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 30,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 17,
+   "source_index": 1747,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 35,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 18,
+   "source_index": 1800,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 36,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 19,
+   "source_index": 1854,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 37,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 20,
+   "source_index": 1908,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 38,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 21,
+   "source_index": 2056,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 41,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 22,
+   "source_index": 2113,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 42,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 23,
+   "source_index": 2205,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 44,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 24,
+   "source_index": 2332,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 47,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 25,
+   "source_index": 2440,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 49,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 26,
+   "source_index": 2487,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 50,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 27,
+   "source_index": 2533,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 51,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 28,
+   "source_index": 2579,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 52,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 29,
+   "source_index": 2632,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 53,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 30,
+   "source_index": 2688,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 54,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 31,
+   "source_index": 2743,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 55,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 32,
+   "source_index": 2841,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 57,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 33,
+   "source_index": 2977,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 60,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 34,
+   "source_index": 3023,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 61,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 35,
+   "source_index": 3263,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 66,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 36,
+   "source_index": 3310,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 67,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 37,
+   "source_index": 3417,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 69,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 38,
+   "source_index": 3470,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 70,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 39,
+   "source_index": 3565,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 72,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 40,
+   "source_index": 3625,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 73,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 41,
+   "source_index": 3675,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 74,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 42,
+   "source_index": 3729,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 75,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 43,
+   "source_index": 3830,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 77,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 44,
+   "source_index": 3878,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 78,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 45,
+   "source_index": 3930,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 79,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 46,
+   "source_index": 4027,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 81,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 47,
+   "source_index": 4077,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 82,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 48,
+   "source_index": 4125,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 83,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 49,
+   "source_index": 4318,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 87,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 50,
+   "source_index": 4375,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 88,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 51,
+   "source_index": 4528,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 91,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 52,
+   "source_index": 4580,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 92,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 53,
+   "source_index": 4691,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 94,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 54,
+   "source_index": 4963,
+   "compressed_bytes": 73728,
+   "ratio": 0.41379,
+   "prompt": 99,
+   "position": 23,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 55,
+   "source_index": 3075,
+   "compressed_bytes": 73786,
+   "ratio": 0.41412,
+   "prompt": 62,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 56,
+   "source_index": 3172,
+   "compressed_bytes": 73790,
+   "ratio": 0.41414,
+   "prompt": 64,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 57,
+   "source_index": 3680,
+   "compressed_bytes": 73794,
+   "ratio": 0.41416,
+   "prompt": 74,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 58,
+   "source_index": 3631,
+   "compressed_bytes": 73800,
+   "ratio": 0.4142,
+   "prompt": 73,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 59,
+   "source_index": 3833,
+   "compressed_bytes": 73808,
+   "ratio": 0.41424,
+   "prompt": 77,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 60,
+   "source_index": 2254,
+   "compressed_bytes": 73828,
+   "ratio": 0.41435,
+   "prompt": 45,
+   "position": 35,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 61,
+   "source_index": 3218,
+   "compressed_bytes": 73838,
+   "ratio": 0.41441,
+   "prompt": 65,
+   "position": 32,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 62,
+   "source_index": 2010,
+   "compressed_bytes": 73856,
+   "ratio": 0.41451,
+   "prompt": 40,
+   "position": 34,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 63,
+   "source_index": 3316,
+   "compressed_bytes": 73866,
+   "ratio": 0.41457,
+   "prompt": 67,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 64,
+   "source_index": 3784,
+   "compressed_bytes": 73870,
+   "ratio": 0.41459,
+   "prompt": 76,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 65,
+   "source_index": 2395,
+   "compressed_bytes": 73886,
+   "ratio": 0.41468,
+   "prompt": 48,
+   "position": 35,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 66,
+   "source_index": 3126,
+   "compressed_bytes": 73904,
+   "ratio": 0.41478,
+   "prompt": 63,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 67,
+   "source_index": 1594,
+   "compressed_bytes": 73932,
+   "ratio": 0.41494,
+   "prompt": 32,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 68,
+   "source_index": 2341,
+   "compressed_bytes": 73942,
+   "ratio": 0.41499,
+   "prompt": 47,
+   "position": 34,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 69,
+   "source_index": 3319,
+   "compressed_bytes": 73960,
+   "ratio": 0.4151,
+   "prompt": 67,
+   "position": 36,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 70,
+   "source_index": 1913,
+   "compressed_bytes": 73962,
+   "ratio": 0.41511,
+   "prompt": 38,
+   "position": 29,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 71,
+   "source_index": 1247,
+   "compressed_bytes": 73974,
+   "ratio": 0.41517,
+   "prompt": 25,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 72,
+   "source_index": 3028,
+   "compressed_bytes": 73990,
+   "ratio": 0.41526,
+   "prompt": 61,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 73,
+   "source_index": 1142,
+   "compressed_bytes": 74006,
+   "ratio": 0.41535,
+   "prompt": 23,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 74,
+   "source_index": 809,
+   "compressed_bytes": 74014,
+   "ratio": 0.4154,
+   "prompt": 16,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 75,
+   "source_index": 2494,
+   "compressed_bytes": 74018,
+   "ratio": 0.41542,
+   "prompt": 50,
+   "position": 33,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 76,
+   "source_index": 169,
+   "compressed_bytes": 74034,
+   "ratio": 0.41551,
+   "prompt": 3,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 77,
+   "source_index": 3788,
+   "compressed_bytes": 74038,
+   "ratio": 0.41553,
+   "prompt": 76,
+   "position": 36,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 78,
+   "source_index": 4760,
+   "compressed_bytes": 74038,
+   "ratio": 0.41553,
+   "prompt": 95,
+   "position": 38,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 79,
+   "source_index": 2064,
+   "compressed_bytes": 74056,
+   "ratio": 0.41563,
+   "prompt": 41,
+   "position": 34,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 80,
+   "source_index": 1196,
+   "compressed_bytes": 74058,
+   "ratio": 0.41565,
+   "prompt": 24,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 81,
+   "source_index": 1643,
+   "compressed_bytes": 74060,
+   "ratio": 0.41566,
+   "prompt": 33,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 82,
+   "source_index": 3572,
+   "compressed_bytes": 74060,
+   "ratio": 0.41566,
+   "prompt": 72,
+   "position": 32,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 83,
+   "source_index": 3739,
+   "compressed_bytes": 74066,
+   "ratio": 0.41569,
+   "prompt": 75,
+   "position": 37,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 84,
+   "source_index": 3223,
+   "compressed_bytes": 74070,
+   "ratio": 0.41571,
+   "prompt": 65,
+   "position": 37,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 85,
+   "source_index": 3937,
+   "compressed_bytes": 74070,
+   "ratio": 0.41571,
+   "prompt": 79,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 86,
+   "source_index": 654,
+   "compressed_bytes": 74112,
+   "ratio": 0.41595,
+   "prompt": 13,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 87,
+   "source_index": 2803,
+   "compressed_bytes": 74114,
+   "ratio": 0.41596,
+   "prompt": 56,
+   "position": 34,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 88,
+   "source_index": 571,
+   "compressed_bytes": 74118,
+   "ratio": 0.41598,
+   "prompt": 11,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 89,
+   "source_index": 1046,
+   "compressed_bytes": 74126,
+   "ratio": 0.41603,
+   "prompt": 21,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 90,
+   "source_index": 1696,
+   "compressed_bytes": 74134,
+   "ratio": 0.41607,
+   "prompt": 34,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 91,
+   "source_index": 1304,
+   "compressed_bytes": 74136,
+   "ratio": 0.41608,
+   "prompt": 26,
+   "position": 30,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 92,
+   "source_index": 119,
+   "compressed_bytes": 74152,
+   "ratio": 0.41617,
+   "prompt": 2,
+   "position": 31,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 93,
+   "source_index": 2586,
+   "compressed_bytes": 74152,
+   "ratio": 0.41617,
+   "prompt": 52,
+   "position": 35,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 94,
+   "source_index": 1507,
+   "compressed_bytes": 74166,
+   "ratio": 0.41625,
+   "prompt": 30,
+   "position": 29,
+   "token": ".",
+   "in_answer": false
+  },
+  {
+   "rank": 95,
+   "source_index": 3369,
+   "compressed_bytes": 74172,
+   "ratio": 0.41629,
+   "prompt": 68,
+   "position": 37,
+   "token": "\n",
+   "in_answer": false
+  },
+  {
+   "rank": 96,
+   "source_index": 4031,
+   "compressed_bytes": 74176,
+   "ratio": 0.41631,
+   "prompt": 81,
+   "position": 30,
+   "token": " the",
+   "in_answer": false
+  },
+  {
+   "rank": 97,
+   "source_index": 4226,
+   "compressed_bytes": 74176,
+   "ratio": 0.41631,
+   "prompt": 85,
+   "position": 30,
+   "token": " the",
+   "in_answer": false
+  },
+  {
+   "rank": 98,
+   "source_index": 4585,
+   "compressed_bytes": 74176,
+   "ratio": 0.41631,
+   "prompt": 92,
+   "position": 30,
+   "token": " the",
+   "in_answer": false
+  },
+  {
+   "rank": 99,
+   "source_index": 4754,
+   "compressed_bytes": 74176,
+   "ratio": 0.41631,
+   "prompt": 95,
+   "position": 30,
+   "token": " the",
+   "in_answer": false
+  },
+  {
+   "rank": 100,
+   "source_index": 4967,
+   "compressed_bytes": 74176,
+   "ratio": 0.41631,
+   "prompt": 99,
+   "position": 30,
+   "token": " the",
+   "in_answer": false
+  }
+ ],
+ "device": "mps",
+ "created": "2026-12-01T11:40:43",
+ "torch": "2.10.0",
+ "platform": "macOS (Apple Silicon)",
+ "selection": {
+  "kind": "best",
+  "of": 5000,
+  "source": "samples_5000",
+  "codec": "fixed12",
+  "decimals": 3,
+  "raw_bytes_a_sample": 178176,
+  "compressed_bytes": {
+   "min": 73694,
+   "max": 74176,
+   "mean": 73859.14
+  },
+  "ratio_mean": 0.41452911727729885
+ }
+}

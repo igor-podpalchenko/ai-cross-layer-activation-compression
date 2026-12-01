@@ -1,0 +1,938 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "samples": 100,
+ "dimensions": 1536,
+ "boundaries": 29,
+ "decimals": 3,
+ "outlier_tokens": [],
+ "per_boundary": [
+  {
+   "boundary": 0,
+   "iqr_median": 0.021636962890625,
+   "iqr_min": 0.0,
+   "iqr_max": 0.0955810546875,
+   "bits_needed_mean": 6.080949306488037,
+   "bits_needed_max": 7.805139064788818,
+   "narrowest_positions": [
+    771,
+    972,
+    862,
+    68,
+    24
+   ],
+   "widest_positions": [
+    1460,
+    1146,
+    38,
+    469,
+    289
+   ],
+   "entropy_codes_pooled_bits": 6.521956452410048,
+   "entropy_codes_per_position_mean_bits": 1.4251727692864014,
+   "entropy_fields_bits": {
+    "sign": 0.9999246351256881,
+    "exponent": 2.5304969905300077,
+    "fraction_high_7": 6.957213594524941,
+    "fraction_low_16": -0.0
+   },
+   "entropy_fields_sum_bits": 10.487635220180636,
+   "entropy_exponent_position_known_bits": 1.03496084430879
+  },
+  {
+   "boundary": 1,
+   "iqr_median": 0.34161801263689995,
+   "iqr_min": 0.00025245919823646545,
+   "iqr_max": 4.249308109283447,
+   "bits_needed_mean": 10.018708229064941,
+   "bits_needed_max": 13.023540496826172,
+   "narrowest_positions": [
+    383,
+    128,
+    538,
+    1068,
+    903
+   ],
+   "widest_positions": [
+    989,
+    143,
+    1101,
+    1421,
+    612
+   ],
+   "entropy_codes_pooled_bits": 10.222531730559211,
+   "entropy_codes_per_position_mean_bits": 1.4724780409978973,
+   "entropy_fields_bits": {
+    "sign": 0.9998633575030955,
+    "exponent": 2.758413403285463,
+    "fraction_high_7": 6.942461548606609,
+    "fraction_low_16": 12.780361998745313
+   },
+   "entropy_fields_sum_bits": 23.48110030814048,
+   "entropy_exponent_position_known_bits": 1.0738056071218354
+  },
+  {
+   "boundary": 2,
+   "iqr_median": 0.38736215233802795,
+   "iqr_min": 2.3692846298217773e-05,
+   "iqr_max": 5.48004686832428,
+   "bits_needed_mean": 10.323768615722656,
+   "bits_needed_max": 13.671712875366211,
+   "narrowest_positions": [
+    1496,
+    1362,
+    1411,
+    268,
+    1250
+   ],
+   "widest_positions": [
+    1421,
+    989,
+    143,
+    1101,
+    405
+   ],
+   "entropy_codes_pooled_bits": 10.415750001204277,
+   "entropy_codes_per_position_mean_bits": 1.4728515529088695,
+   "entropy_fields_bits": {
+    "sign": 0.9998612812270096,
+    "exponent": 2.7756259285151184,
+    "fraction_high_7": 6.9466065786043245,
+    "fraction_low_16": 12.801444793239689
+   },
+   "entropy_fields_sum_bits": 23.52353858158614,
+   "entropy_exponent_position_known_bits": 1.089984626748506
+  },
+  {
+   "boundary": 3,
+   "iqr_median": 0.5621667131781578,
+   "iqr_min": 0.0003648996353149414,
+   "iqr_max": 7.251514256000519,
+   "bits_needed_mean": 10.791876792907715,
+   "bits_needed_max": 13.645700454711914,
+   "narrowest_positions": [
+    526,
+    1,
+    84,
+    1422,
+    675
+   ],
+   "widest_positions": [
+    989,
+    143,
+    1101,
+    676,
+    442
+   ],
+   "entropy_codes_pooled_bits": 10.725297361868098,
+   "entropy_codes_per_position_mean_bits": 1.4743665708272584,
+   "entropy_fields_bits": {
+    "sign": 0.9997148136101132,
+    "exponent": 2.7211140985008417,
+    "fraction_high_7": 6.958289515112447,
+    "fraction_low_16": 12.795546203292542
+   },
+   "entropy_fields_sum_bits": 23.474664630515942,
+   "entropy_exponent_position_known_bits": 1.0475861129047044
+  },
+  {
+   "boundary": 4,
+   "iqr_median": 0.5658335387706757,
+   "iqr_min": 0.0015880465507507324,
+   "iqr_max": 8.580180525779724,
+   "bits_needed_mean": 11.01168441772461,
+   "bits_needed_max": 14.044411659240723,
+   "narrowest_positions": [
+    102,
+    986,
+    170,
+    12,
+    1453
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    1101,
+    254
+   ],
+   "entropy_codes_pooled_bits": 10.791052825945371,
+   "entropy_codes_per_position_mean_bits": 1.474806402113164,
+   "entropy_fields_bits": {
+    "sign": 0.9996556178959106,
+    "exponent": 2.7261016929510227,
+    "fraction_high_7": 6.959139315826576,
+    "fraction_low_16": 12.799411160398186
+   },
+   "entropy_fields_sum_bits": 23.484307787071696,
+   "entropy_exponent_position_known_bits": 1.0608387294368464
+  },
+  {
+   "boundary": 5,
+   "iqr_median": 0.6796218976378441,
+   "iqr_min": 6.121397018432617e-05,
+   "iqr_max": 9.901730179786682,
+   "bits_needed_mean": 11.243931770324707,
+   "bits_needed_max": 14.329192161560059,
+   "narrowest_positions": [
+    362,
+    1035,
+    874,
+    1090,
+    1309
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    1465,
+    254
+   ],
+   "entropy_codes_pooled_bits": 10.934351659501946,
+   "entropy_codes_per_position_mean_bits": 1.4743877831298347,
+   "entropy_fields_bits": {
+    "sign": 0.9999976709408956,
+    "exponent": 2.706309137460934,
+    "fraction_high_7": 6.948358478350151,
+    "fraction_low_16": 12.801817015374176
+   },
+   "entropy_fields_sum_bits": 23.456482302126158,
+   "entropy_exponent_position_known_bits": 1.0409144563484556
+  },
+  {
+   "boundary": 6,
+   "iqr_median": 0.6160578206181526,
+   "iqr_min": 0.0004522651433944702,
+   "iqr_max": 10.764933466911316,
+   "bits_needed_mean": 11.189315795898438,
+   "bits_needed_max": 14.63921070098877,
+   "narrowest_positions": [
+    69,
+    1078,
+    378,
+    627,
+    31
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    1465,
+    554
+   ],
+   "entropy_codes_pooled_bits": 10.918661751396462,
+   "entropy_codes_per_position_mean_bits": 1.4747297596636688,
+   "entropy_fields_bits": {
+    "sign": 0.9999348260019422,
+    "exponent": 2.7327510699463415,
+    "fraction_high_7": 6.95394446695754,
+    "fraction_low_16": 12.796229880884542
+   },
+   "entropy_fields_sum_bits": 23.482860243790366,
+   "entropy_exponent_position_known_bits": 1.0475622469410368
+  },
+  {
+   "boundary": 7,
+   "iqr_median": 0.7025804221630096,
+   "iqr_min": 0.000424802303314209,
+   "iqr_max": 11.782795190811157,
+   "bits_needed_mean": 11.27198314666748,
+   "bits_needed_max": 14.773978233337402,
+   "narrowest_positions": [
+    944,
+    1439,
+    967,
+    707,
+    1053
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    1101,
+    442
+   ],
+   "entropy_codes_pooled_bits": 11.026315808558264,
+   "entropy_codes_per_position_mean_bits": 1.474337535834214,
+   "entropy_fields_bits": {
+    "sign": 0.9999884734321567,
+    "exponent": 2.721765147504922,
+    "fraction_high_7": 6.9411505734802486,
+    "fraction_low_16": 12.793683558364746
+   },
+   "entropy_fields_sum_bits": 23.456587752782074,
+   "entropy_exponent_position_known_bits": 1.040846558227836
+  },
+  {
+   "boundary": 8,
+   "iqr_median": 0.7450230717658997,
+   "iqr_min": 0.0003170967102050781,
+   "iqr_max": 12.41992175579071,
+   "bits_needed_mean": 11.327037811279297,
+   "bits_needed_max": 14.73227596282959,
+   "narrowest_positions": [
+    625,
+    988,
+    527,
+    315,
+    835
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    405,
+    442
+   ],
+   "entropy_codes_pooled_bits": 11.060348030815106,
+   "entropy_codes_per_position_mean_bits": 1.4750495885578223,
+   "entropy_fields_bits": {
+    "sign": 0.9999219229319217,
+    "exponent": 2.7611228663643868,
+    "fraction_high_7": 6.946271674263382,
+    "fraction_low_16": 12.810463728627951
+   },
+   "entropy_fields_sum_bits": 23.517780192187644,
+   "entropy_exponent_position_known_bits": 1.0573532481222239
+  },
+  {
+   "boundary": 9,
+   "iqr_median": 0.7895401567220688,
+   "iqr_min": 0.0039039254188537598,
+   "iqr_max": 11.755274772644043,
+   "bits_needed_mean": 11.383052825927734,
+   "bits_needed_max": 14.82259750366211,
+   "narrowest_positions": [
+    1190,
+    304,
+    1239,
+    862,
+    1135
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    254,
+    405
+   ],
+   "entropy_codes_pooled_bits": 11.085890647663586,
+   "entropy_codes_per_position_mean_bits": 1.4763920152366812,
+   "entropy_fields_bits": {
+    "sign": 0.999998268126369,
+    "exponent": 2.7089089786045717,
+    "fraction_high_7": 6.953933600230522,
+    "fraction_low_16": 12.806959523454474
+   },
+   "entropy_fields_sum_bits": 23.469800370415935,
+   "entropy_exponent_position_known_bits": 1.0654875577151237
+  },
+  {
+   "boundary": 10,
+   "iqr_median": 0.8389803320169449,
+   "iqr_min": 7.855892181396484e-05,
+   "iqr_max": 12.187579274177551,
+   "bits_needed_mean": 11.431994438171387,
+   "bits_needed_max": 15.184128761291504,
+   "narrowest_positions": [
+    1190,
+    233,
+    696,
+    1466,
+    1306
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    254,
+    442
+   ],
+   "entropy_codes_pooled_bits": 11.139717168196684,
+   "entropy_codes_per_position_mean_bits": 1.4752461064693223,
+   "entropy_fields_bits": {
+    "sign": 0.9999781170920357,
+    "exponent": 2.7352715535930767,
+    "fraction_high_7": 6.955820721437011,
+    "fraction_low_16": 12.810746900873056
+   },
+   "entropy_fields_sum_bits": 23.501817292995177,
+   "entropy_exponent_position_known_bits": 1.0676796212473185
+  },
+  {
+   "boundary": 11,
+   "iqr_median": 0.7946435213088989,
+   "iqr_min": 0.0006518363952636719,
+   "iqr_max": 12.790567874908447,
+   "bits_needed_mean": 11.39893627166748,
+   "bits_needed_max": 15.381437301635742,
+   "narrowest_positions": [
+    284,
+    123,
+    1430,
+    1117,
+    553
+   ],
+   "widest_positions": [
+    989,
+    143,
+    442,
+    676,
+    254
+   ],
+   "entropy_codes_pooled_bits": 11.105924587880018,
+   "entropy_codes_per_position_mean_bits": 1.475532856903581,
+   "entropy_fields_bits": {
+    "sign": 0.999802424526905,
+    "exponent": 2.7777845462018593,
+    "fraction_high_7": 6.94442002175479,
+    "fraction_low_16": 12.810131578449973
+   },
+   "entropy_fields_sum_bits": 23.532138570933526,
+   "entropy_exponent_position_known_bits": 1.0825561150938199
+  },
+  {
+   "boundary": 12,
+   "iqr_median": 0.7316290140151978,
+   "iqr_min": 0.0013847053050994873,
+   "iqr_max": 12.698428988456726,
+   "bits_needed_mean": 11.360577583312988,
+   "bits_needed_max": 15.050320625305176,
+   "narrowest_positions": [
+    894,
+    1291,
+    1449,
+    1365,
+    104
+   ],
+   "widest_positions": [
+    989,
+    143,
+    676,
+    121,
+    442
+   ],
+   "entropy_codes_pooled_bits": 11.061798223237737,
+   "entropy_codes_per_position_mean_bits": 1.4765078402265852,
+   "entropy_fields_bits": {
+    "sign": 0.9999904801201975,
+    "exponent": 2.8010048198712933,
+    "fraction_high_7": 6.943018360746237,
+    "fraction_low_16": 12.809482807416506
+   },
+   "entropy_fields_sum_bits": 23.553496468154236,
+   "entropy_exponent_position_known_bits": 1.0538601681491382
+  },
+  {
+   "boundary": 13,
+   "iqr_median": 0.6886640787124634,
+   "iqr_min": 0.0002607107162475586,
+   "iqr_max": 12.94870412349701,
+   "bits_needed_mean": 11.340136528015137,
+   "bits_needed_max": 15.314452171325684,
+   "narrowest_positions": [
+    619,
+    630,
+    1493,
+    698,
+    985
+   ],
+   "widest_positions": [
+    989,
+    143,
+    442,
+    121,
+    254
+   ],
+   "entropy_codes_pooled_bits": 11.042118455197375,
+   "entropy_codes_per_position_mean_bits": 1.476443470531173,
+   "entropy_fields_bits": {
+    "sign": 0.9999155435883051,
+    "exponent": 2.828295905872647,
+    "fraction_high_7": 6.945686508468068,
+    "fraction_low_16": 12.812842826783879
+   },
+   "entropy_fields_sum_bits": 23.586740784712898,
+   "entropy_exponent_position_known_bits": 1.0521168502214786
+  },
+  {
+   "boundary": 14,
+   "iqr_median": 0.7837072759866714,
+   "iqr_min": 0.00011420249938964844,
+   "iqr_max": 13.456834077835083,
+   "bits_needed_mean": 11.461081504821777,
+   "bits_needed_max": 15.253294944763184,
+   "narrowest_positions": [
+    1286,
+    1510,
+    1116,
+    1207,
+    208
+   ],
+   "widest_positions": [
+    1421,
+    989,
+    143,
+    442,
+    121
+   ],
+   "entropy_codes_pooled_bits": 11.122332823611018,
+   "entropy_codes_per_position_mean_bits": 1.4753332131565173,
+   "entropy_fields_bits": {
+    "sign": 0.9999762150814341,
+    "exponent": 2.7827308569619893,
+    "fraction_high_7": 6.943611136801118,
+    "fraction_low_16": 12.807051267511756
+   },
+   "entropy_fields_sum_bits": 23.5333694763563,
+   "entropy_exponent_position_known_bits": 1.0587600453403196
+  },
+  {
+   "boundary": 15,
+   "iqr_median": 0.7783811092376709,
+   "iqr_min": 0.0012959539890289307,
+   "iqr_max": 12.97870123386383,
+   "bits_needed_mean": 11.409876823425293,
+   "bits_needed_max": 15.305440902709961,
+   "narrowest_positions": [
+    355,
+    548,
+    133,
+    869,
+    946
+   ],
+   "widest_positions": [
+    989,
+    143,
+    442,
+    1421,
+    121
+   ],
+   "entropy_codes_pooled_bits": 11.0764579150851,
+   "entropy_codes_per_position_mean_bits": 1.4786949813035044,
+   "entropy_fields_bits": {
+    "sign": 0.9999333896814067,
+    "exponent": 2.8008841285244737,
+    "fraction_high_7": 6.953593876888778,
+    "fraction_low_16": 12.804938725682316
+   },
+   "entropy_fields_sum_bits": 23.559350120776976,
+   "entropy_exponent_position_known_bits": 1.05682536370285
+  },
+  {
+   "boundary": 16,
+   "iqr_median": 0.7411393523216248,
+   "iqr_min": 0.0007269382476806641,
+   "iqr_max": 12.578538179397583,
+   "bits_needed_mean": 11.391029357910156,
+   "bits_needed_max": 15.580778121948242,
+   "narrowest_positions": [
+    630,
+    59,
+    534,
+    333,
+    1531
+   ],
+   "widest_positions": [
+    989,
+    143,
+    442,
+    121,
+    1197
+   ],
+   "entropy_codes_pooled_bits": 11.058934131400004,
+   "entropy_codes_per_position_mean_bits": 1.4765101309838977,
+   "entropy_fields_bits": {
+    "sign": 0.9999315722649209,
+    "exponent": 2.788380632970871,
+    "fraction_high_7": 6.9559886116332645,
+    "fraction_low_16": 12.817507228165162
+   },
+   "entropy_fields_sum_bits": 23.56180804503422,
+   "entropy_exponent_position_known_bits": 1.045799364740887
+  },
+  {
+   "boundary": 17,
+   "iqr_median": 0.8004549145698547,
+   "iqr_min": 4.172325134277344e-06,
+   "iqr_max": 12.761237502098083,
+   "bits_needed_mean": 11.45598316192627,
+   "bits_needed_max": 15.336963653564453,
+   "narrowest_positions": [
+    1006,
+    1427,
+    180,
+    54,
+    305
+   ],
+   "widest_positions": [
+    989,
+    143,
+    121,
+    442,
+    676
+   ],
+   "entropy_codes_pooled_bits": 11.108505569798389,
+   "entropy_codes_per_position_mean_bits": 1.4762043078311697,
+   "entropy_fields_bits": {
+    "sign": 0.999999559724369,
+    "exponent": 2.802132589444028,
+    "fraction_high_7": 6.938020335106033,
+    "fraction_low_16": 12.813888469187074
+   },
+   "entropy_fields_sum_bits": 23.554040953461502,
+   "entropy_exponent_position_known_bits": 1.0722685359821504
+  },
+  {
+   "boundary": 18,
+   "iqr_median": 0.8899375721812248,
+   "iqr_min": 0.001583695411682129,
+   "iqr_max": 11.604015588760376,
+   "bits_needed_mean": 11.60979175567627,
+   "bits_needed_max": 15.149527549743652,
+   "narrowest_positions": [
+    925,
+    822,
+    742,
+    22,
+    383
+   ],
+   "widest_positions": [
+    143,
+    989,
+    676,
+    121,
+    442
+   ],
+   "entropy_codes_pooled_bits": 11.176042274812048,
+   "entropy_codes_per_position_mean_bits": 1.4790421577135444,
+   "entropy_fields_bits": {
+    "sign": 0.9999502184452684,
+    "exponent": 2.7798494152292763,
+    "fraction_high_7": 6.94430170293618,
+    "fraction_low_16": 12.822381621415882
+   },
+   "entropy_fields_sum_bits": 23.54648295802661,
+   "entropy_exponent_position_known_bits": 1.0667442097315007
+  },
+  {
+   "boundary": 19,
+   "iqr_median": 1.0827825590968132,
+   "iqr_min": 0.00021839141845703125,
+   "iqr_max": 18.241257905960083,
+   "bits_needed_mean": 11.801676750183105,
+   "bits_needed_max": 15.392843246459961,
+   "narrowest_positions": [
+    1153,
+    669,
+    464,
+    993,
+    952
+   ],
+   "widest_positions": [
+    1421,
+    989,
+    143,
+    676,
+    554
+   ],
+   "entropy_codes_pooled_bits": 11.29883943932315,
+   "entropy_codes_per_position_mean_bits": 1.4779775704405969,
+   "entropy_fields_bits": {
+    "sign": 0.9999745695327188,
+    "exponent": 2.745193596075837,
+    "fraction_high_7": 6.942591460861907,
+    "fraction_low_16": 12.810362361043111
+   },
+   "entropy_fields_sum_bits": 23.498121987513574,
+   "entropy_exponent_position_known_bits": 1.069135953429796
+  },
+  {
+   "boundary": 20,
+   "iqr_median": 1.1186557710170746,
+   "iqr_min": 0.00044286251068115234,
+   "iqr_max": 16.95417881011963,
+   "bits_needed_mean": 11.884444236755371,
+   "bits_needed_max": 15.751668930053711,
+   "narrowest_positions": [
+    835,
+    20,
+    1330,
+    1158,
+    879
+   ],
+   "widest_positions": [
+    1421,
+    989,
+    143,
+    1112,
+    676
+   ],
+   "entropy_codes_pooled_bits": 11.292648352927866,
+   "entropy_codes_per_position_mean_bits": 1.47737774169501,
+   "entropy_fields_bits": {
+    "sign": 0.9999943991981006,
+    "exponent": 2.7414221213672536,
+    "fraction_high_7": 6.940210473092748,
+    "fraction_low_16": 12.816505660286435
+   },
+   "entropy_fields_sum_bits": 23.498132653944538,
+   "entropy_exponent_position_known_bits": 1.0568008791040175
+  },
+  {
+   "boundary": 21,
+   "iqr_median": 1.2853260040283203,
+   "iqr_min": 0.0003911256790161133,
+   "iqr_max": 15.689263582229614,
+   "bits_needed_mean": 12.124566078186035,
+   "bits_needed_max": 15.742002487182617,
+   "narrowest_positions": [
+    900,
+    1284,
+    1051,
+    1227,
+    851
+   ],
+   "widest_positions": [
+    989,
+    301,
+    143,
+    1421,
+    1101
+   ],
+   "entropy_codes_pooled_bits": 11.381827974060187,
+   "entropy_codes_per_position_mean_bits": 1.484073664550138,
+   "entropy_fields_bits": {
+    "sign": 0.9999935303851875,
+    "exponent": 2.6581060442682967,
+    "fraction_high_7": 6.947356149739143,
+    "fraction_low_16": 12.81619919617852
+   },
+   "entropy_fields_sum_bits": 23.421654920571147,
+   "entropy_exponent_position_known_bits": 1.039148069385121
+  },
+  {
+   "boundary": 22,
+   "iqr_median": 1.5601941049098969,
+   "iqr_min": 0.00047212839126586914,
+   "iqr_max": 16.202967643737793,
+   "bits_needed_mean": 12.407326698303223,
+   "bits_needed_max": 15.650494575500488,
+   "narrowest_positions": [
+    260,
+    1361,
+    959,
+    766,
+    954
+   ],
+   "widest_positions": [
+    989,
+    1101,
+    676,
+    143,
+    316
+   ],
+   "entropy_codes_pooled_bits": 11.475236647272965,
+   "entropy_codes_per_position_mean_bits": 1.4822162873805276,
+   "entropy_fields_bits": {
+    "sign": 0.9997302868781013,
+    "exponent": 2.668108194235488,
+    "fraction_high_7": 6.947127674881592,
+    "fraction_low_16": 12.814918610600454
+   },
+   "entropy_fields_sum_bits": 23.429884766595634,
+   "entropy_exponent_position_known_bits": 1.0362637924180733
+  },
+  {
+   "boundary": 23,
+   "iqr_median": 1.799504816532135,
+   "iqr_min": 0.0006438493728637695,
+   "iqr_max": 16.84064245223999,
+   "bits_needed_mean": 12.76952838897705,
+   "bits_needed_max": 15.661209106445312,
+   "narrowest_positions": [
+    1247,
+    1316,
+    253,
+    815,
+    646
+   ],
+   "widest_positions": [
+    989,
+    676,
+    1223,
+    1440,
+    143
+   ],
+   "entropy_codes_pooled_bits": 11.55231808856266,
+   "entropy_codes_per_position_mean_bits": 1.4865722834602277,
+   "entropy_fields_bits": {
+    "sign": 0.9998064457071008,
+    "exponent": 2.662509347372417,
+    "fraction_high_7": 6.943915869172592,
+    "fraction_low_16": 12.823845218324179
+   },
+   "entropy_fields_sum_bits": 23.430076880576287,
+   "entropy_exponent_position_known_bits": 1.051199400012477
+  },
+  {
+   "boundary": 24,
+   "iqr_median": 2.247391998767853,
+   "iqr_min": 0.0006115436553955078,
+   "iqr_max": 15.93753170967102,
+   "bits_needed_mean": 13.135234832763672,
+   "bits_needed_max": 15.802794456481934,
+   "narrowest_positions": [
+    1228,
+    1084,
+    902,
+    893,
+    387
+   ],
+   "widest_positions": [
+    989,
+    1223,
+    510,
+    143,
+    1440
+   ],
+   "entropy_codes_pooled_bits": 11.676593539875833,
+   "entropy_codes_per_position_mean_bits": 1.491788192851854,
+   "entropy_fields_bits": {
+    "sign": 0.9999676889119009,
+    "exponent": 2.607660657125044,
+    "fraction_high_7": 6.953419384014715,
+    "fraction_low_16": 12.812100538346645
+   },
+   "entropy_fields_sum_bits": 23.373148268398303,
+   "entropy_exponent_position_known_bits": 1.0579784119929085
+  },
+  {
+   "boundary": 25,
+   "iqr_median": 2.7438436150550842,
+   "iqr_min": 0.005718231201171875,
+   "iqr_max": 16.191192388534546,
+   "bits_needed_mean": 13.445561408996582,
+   "bits_needed_max": 16.94301986694336,
+   "narrowest_positions": [
+    170,
+    1372,
+    259,
+    1459,
+    765
+   ],
+   "widest_positions": [
+    989,
+    1218,
+    510,
+    809,
+    676
+   ],
+   "entropy_codes_pooled_bits": 11.745104341364016,
+   "entropy_codes_per_position_mean_bits": 1.4904586202425374,
+   "entropy_fields_bits": {
+    "sign": 0.999997137106107,
+    "exponent": 2.629703203311366,
+    "fraction_high_7": 6.951017435446367,
+    "fraction_low_16": 12.816561722757541
+   },
+   "entropy_fields_sum_bits": 23.39727949862138,
+   "entropy_exponent_position_known_bits": 1.0641063271076663
+  },
+  {
+   "boundary": 26,
+   "iqr_median": 3.1116148233413696,
+   "iqr_min": 0.0020673274993896484,
+   "iqr_max": 17.279237866401672,
+   "bits_needed_mean": 13.673832893371582,
+   "bits_needed_max": 17.1424560546875,
+   "narrowest_positions": [
+    1515,
+    109,
+    548,
+    7,
+    1389
+   ],
+   "widest_positions": [
+    652,
+    853,
+    809,
+    73,
+    143
+   ],
+   "entropy_codes_pooled_bits": 11.790416458571015,
+   "entropy_codes_per_position_mean_bits": 1.5043785609881126,
+   "entropy_fields_bits": {
+    "sign": 0.9997929870712714,
+    "exponent": 2.609836649438453,
+    "fraction_high_7": 6.943834095921297,
+    "fraction_low_16": 12.826105394600626
+   },
+   "entropy_fields_sum_bits": 23.379569127031647,
+   "entropy_exponent_position_known_bits": 1.0378141755265267
+  },
+  {
+   "boundary": 27,
+   "iqr_median": 3.8606708645820618,
+   "iqr_min": 0.007081389427185059,
+   "iqr_max": 21.060635566711426,
+   "bits_needed_mean": 13.91085433959961,
+   "bits_needed_max": 17.699481964111328,
+   "narrowest_positions": [
+    825,
+    872,
+    536,
+    734,
+    519
+   ],
+   "widest_positions": [
+    853,
+    1205,
+    609,
+    1116,
+    477
+   ],
+   "entropy_codes_pooled_bits": 11.822700657990659,
+   "entropy_codes_per_position_mean_bits": 1.510414383193534,
+   "entropy_fields_bits": {
+    "sign": 0.9998744971501496,
+    "exponent": 2.56143986410446,
+    "fraction_high_7": 6.943488109066871,
+    "fraction_low_16": 12.816235116536697
+   },
+   "entropy_fields_sum_bits": 23.32103758685818,
+   "entropy_exponent_position_known_bits": 1.0536206548436904
+  },
+  {
+   "boundary": 28,
+   "iqr_median": 2.915634456789121,
+   "iqr_min": 0.0035185813903808594,
+   "iqr_max": 25.503053426742554,
+   "bits_needed_mean": 13.156745910644531,
+   "bits_needed_max": 16.722932815551758,
+   "narrowest_positions": [
+    1395,
+    609,
+    466,
+    732,
+    946
+   ],
+   "widest_positions": [
+    503,
+    1272,
+    154,
+    1301,
+    1161
+   ],
+   "entropy_codes_pooled_bits": 11.704617366681925,
+   "entropy_codes_per_position_mean_bits": 1.5034697484193396,
+   "entropy_fields_bits": {
+    "sign": 0.9992195103913155,
+    "exponent": 2.628915742404217,
+    "fraction_high_7": 6.947092532968911,
+    "fraction_low_16": 12.841001140149945
+   },
+   "entropy_fields_sum_bits": 23.41622892591439,
+   "entropy_exponent_position_known_bits": 1.061385270754441
+  }
+ ]
+}

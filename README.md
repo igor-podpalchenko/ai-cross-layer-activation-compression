@@ -208,3 +208,8 @@ The code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md
 education and noncommercial organisations. **Commercial use requires a separate license**: see
 [COMMERCIAL.md](COMMERCIAL.md) or write to igor@podpalchenko.com. Every copy must keep the notice
 `Required Notice: Copyright (c) 2026 Igor Podpalchenko <igor@podpalchenko.com>`.
+
+## arXiv endorsement
+
+Please endorse my arxiv.org code: **UOQNG8**\
+So I may submit researches there.

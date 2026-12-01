@@ -24,18 +24,18 @@ def arrow(ax, x0, y0, x1, y1):
 
 def pipeline():
     fig, ax = plt.subplots(figsize=(12, 3.6)); ax.set_xlim(0, 12); ax.set_ylim(0, 3.6); ax.axis("off")
-    box(ax, 0.2, 1.3, 1.9, 1.0, "machine A\nlayers 1..k", S[0])
+    box(ax, 0.2, 1.3, 1.9, 1.0, "part A: layers 1..k\n(a machine, GPU\nor system RAM)", S[0], fs=8.5)
     box(ax, 2.6, 1.3, 1.7, 1.0, "hidden state\nN x n float32", "#e4e3df", INK)
     box(ax, 4.8, 1.3, 1.5, 1.0, "encode", S[2])
-    box(ax, 6.8, 1.3, 1.4, 1.0, "network", "#e4e3df", INK)
+    box(ax, 6.8, 1.3, 1.4, 1.0, "network,\nPCIe or\nNVLink", "#e4e3df", INK, fs=9)
     box(ax, 8.7, 1.3, 1.5, 1.0, "decode", S[2])
-    box(ax, 10.6, 1.3, 1.25, 1.0, "machine B\nlayers k+1..L", S[1], fs=9.5)
+    box(ax, 10.6, 1.3, 1.25, 1.0, "part B:\nlayers\nk+1..L", S[1], fs=9)
     for x0, x1 in ((2.1, 2.6), (4.3, 4.8), (6.3, 6.8), (8.2, 8.7), (10.2, 10.6)): arrow(ax, x0, 1.8, x1, 1.8)
     ax.text(3.45, 2.65, "6,144 bytes a token\n(Qwen2.5-1.5B: n = 1,536)", ha="center", fontsize=9, color=INK2)
     ax.text(7.5, 2.65, "lossless: 5,379 bytes (-12.5%)\nbf16 models: 3,073 (-50%)\n3 decimals: ~2,700 (-56%)", ha="center", fontsize=9, color=INK2)
     ax.text(6, 0.45, "Lossless: the next layers see exactly the same numbers.   Fixed-point: each value moves by at most 0.5 x 10^-d (3 decimals: 0.0005).",
             ha="center", fontsize=9.5, color=INK)
-    ax.set_title("Where the codec sits: between two parts of a model split across machines", fontsize=12, fontweight="bold")
+    ax.set_title("Where the codec sits: between two parts of a model split across machines, GPUs or RAM and VRAM", fontsize=12, fontweight="bold")
     fig.savefig(os.path.join(OUT, "pipeline.png"), dpi=150, bbox_inches="tight"); plt.close(fig)
 
 def planes():

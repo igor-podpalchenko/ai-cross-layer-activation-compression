@@ -1,15 +1,17 @@
 # AI cross-layer activation compression
 
-Lossless and lossy codecs for the hidden states that cross between LLM layers, for models split across machines:
-**bit-exact −14%, bf16 −50%, up to 2.4× smaller at 3 decimals.**
+Lossless and lossy codecs for the hidden states that cross between LLM layers, for models split across machines,
+GPUs or memories: **bit-exact −14%, bf16 −50%, up to 2.4× smaller at 3 decimals.** Less traffic over the network,
+between RAM and VRAM, and from one GPU's VRAM to another's.
 
 ![where the codec sits](docs/pipeline.png)
 
 ## Why it works, in plain words
 
-When a large language model is too big for one GPU, it is cut into parts: layers 1 to k on one machine, the rest on
-another. After every token, the first machine sends the second one **the hidden state**: a list of numbers (1,536 for
-Qwen2.5-1.5B), each a 32-bit float. That traffic, repeated for every token and every cut, is what this project shrinks.
+When a large language model is too big for one GPU, it is cut into parts: layers 1 to k in one place, the rest in
+another (another machine, another GPU, or the CPU's RAM). After every token, the first part hands the second one **the
+hidden state**: a list of numbers (1,536 for Qwen2.5-1.5B), each a 32-bit float. That traffic, repeated for every token
+and every cut, is what this project shrinks.
 
 The numbers look random, but they are not spread over the whole float32 range:
 
@@ -32,9 +34,26 @@ The numbers look random, but they are not spread over the whole float32 range:
 | the model's next word | unchanged | unchanged | unchanged at 667 of 667 positions tested |
 | speed (C, one CPU core) | 15-30 µs a token coded + decoded | the same | the same |
 
-On a model split across an RTX 3080 and an RTX 4060 Ti over 1 Gb Ethernet (measured with the
+On a model split across two machines over the network (an RTX 3080 and an RTX 4060 Ti; measured with the
 [wire protocol](#related) these codecs come from), a 3-decimal code cut the link load from 988 to 591 Mbit/s and raised
 throughput by 14% with 32 requests in flight.
+
+## Where it helps
+
+Everywhere a model is cut between layers, the hidden state is copied across a link, and every byte saved is a byte
+the link does not carry:
+
+| split | the link the hidden state crosses | what the codecs reduce |
+|---|---|---|
+| **across machines** (distributed / pipeline inference) | the network (Ethernet, InfiniBand) | network traffic and its latency per token; measured above |
+| **between RAM and VRAM** (layers offloaded to the CPU or to system memory, hybrid CPU + GPU inference) | PCIe host ↔ device copies | the bytes copied between system memory and GPU memory every token, in both directions |
+| **between GPUs** (layer-split / pipeline-parallel inference on several GPUs in one machine) | PCIe peer-to-peer, NVLink, SLI bridges | the VRAM → VRAM traffic between the GPUs |
+
+The saving in bytes is the same on every link: 12.5% lossless, 50% for bf16 models, 2.3-2.4× at 3 decimals. Whether
+it also saves time depends on the link: the codec must cost less than the bytes it saves. On a network that holds
+almost always; on PCIe and NVLink the coding has to run on the GPU itself, inside the kernels that write and read
+the hidden state (as the original wire protocol does for its fixed-point code), so that the CPU never touches the
+values. Only the network case is measured here; the RAM ↔ VRAM and VRAM ↔ VRAM gains in time are not yet measured.
 
 ## Contents
 

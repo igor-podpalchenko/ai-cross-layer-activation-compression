@@ -1,0 +1,448 @@
+% Copyright (c) 2026 Igor Podpalchenko <igor@podpalchenko.com>
+% Build: tectonic main.tex   (or: pdflatex main; bibtex main; pdflatex main; pdflatex main)
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\code}[1]{\texttt{#1}}
+\makeatletter\newcommand{\inputtable}[1]{\@@input #1 }\makeatother  % \input breaks \bottomrule in a tabular
+% measured by paper/population_stats.py (5,000 tokens, boundaries 1--28)
+\newcommand{\POPDTHREEMEAN}{44.9}
+\newcommand{\POPSINKS}{51}
+\newcommand{\POPPLANESRANGE}{87.54--87.67\% of raw over boundaries 1--28}
+
+\title{Lossless and Fixed-Point Codecs for the Hidden States\\Exchanged in Layer-Split LLM Inference}
+\author{Igor Podpalchenko\\\small Independent researcher\\\small\texttt{igor@podpalchenko.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a large language model is split by layers across machines, GPUs or memories, every generated token makes each
+cut hand a hidden state of $n$ float32 values to the next part. We measure what these vectors carry and design codecs
+for them. On all 29 layer boundaries of Qwen2.5-1.5B-Instruct ($n=1{,}536$), a float32 activation carries about
+26.2 bits of information when its fields are coded apart, and the 8-bit exponent carries only 2.7--2.9 bits. Three
+self-describing per-token codes follow from these measurements. \emph{Planes} stores the exponent as a 4-bit offset from a per-token base and is bit-exact
+for any float32 input (12.5\% smaller per token). \emph{bf16} sends the upper half of each word when the lower half is zero, also
+bit-exact (50\% smaller). \emph{fixed12} rounds to $d$ decimals and packs the integers in 12 bits, with an error of at most
+$\tfrac12 10^{-d}$ per value (plus the float32 rounding of the result). Over 5,000 tokens, fixed12 at 3 decimals takes on average \POPDTHREEMEAN\% of the raw size.
+Rounding is not free: with every boundary coded at 3 decimals, the next token matched the uncoded model at all 667
+positions of a teacher-forced test (prompts and the model's own answers fed back), but over whole greedy answers 303--306 of 311 stayed identical (near ties flip).
+A per-boundary calibration of the decimals against gold answers kept 310 of 311. On a two-GPU split over 1\,Gb/s
+Ethernet with every boundary crossing the link, a 3-decimal code run on the GPU cut the link load from 988 to
+591\,Mbit/s and raised throughput by 14\% at 32 concurrent requests. The same codes run on the CPU, called token by
+token, lowered throughput despite the smaller transfers. Code and data are public.
+\end{abstract}
+
+\section{Introduction}
+
+Models that do not fit one accelerator are cut by layers: layers $1..k$ run in one place, layers $k{+}1..L$ in another.
+This is pipeline-parallel inference across GPUs~\cite{huang2019gpipe}, collaborative inference across machines on the
+internet~\cite{borzunov2022petals}, split computing between a device and a server~\cite{matsubara2022split}, and
+offloading of layers to CPU memory~\cite{sheng2023flexgen}. In every case the residual-stream hidden state crosses the
+cut once per token: $4n$ bytes in float32 (6,144 bytes for $n=1{,}536$; 28,672 bytes for $n=7{,}168$). During decoding
+with many requests in flight, or when the model is cut at many places, this traffic can fill a 1\,Gb/s network link.
+Fig.~\ref{fig:pipeline} shows where a codec sits.
+
+Hidden states are routinely quantised for transfer: Petals compresses them with blockwise 8-bit
+quantisation~\cite{borzunov2022petals,dettmers2022optimizers}, and AQ-SGD compresses activation changes for pipeline
+training over slow networks~\cite{wang2022aqsgd}. Such codes trade exactness for size, and the trade is rarely measured
+on whole generated answers. Our question is narrower. How much of a float32 hidden state is information? How much can
+be removed with no change at all, and what does a bounded rounding cost in answers?
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A field-by-field entropy measurement of the hidden states at every boundary of a 28-layer model
+      (Section~\ref{sec:measure}). The exponent carries 2.7--2.9 of its 8 bits; the fraction bits are nearly
+      incompressible. The vectors entering layer 1 are exact bfloat16 numbers. The spread of values grows with depth.
+\item Three self-describing codes chosen per token, which a receiver decodes without settings
+      (Section~\ref{sec:codecs}). \emph{planes} is bit-exact for every float32 input including NaN, infinities and
+      subnormals. \emph{bf16} is exact for bfloat16-valued states. \emph{fixed12} has a stated error bound. No coded token
+      is larger than raw float32 plus one byte.
+\item A one-time calibration that picks the decimals per boundary against gold answers (Section~\ref{sec:calib}).
+\item Measurements on 5,000 tokens and on a real two-GPU split over Ethernet, reporting answer fidelity on whole
+      generated answers, not only per-position agreement (Section~\ref{sec:eval}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/pipeline.pdf}
+\caption{The codec sits at a cut between two parts of a model, on whatever link joins them. The byte counts are for
+Qwen2.5-1.5B ($n=1{,}536$). The ``3 decimals'' size is approximate; the measured mean over 5,000 tokens is 2,756 bytes,
+44.9\% of raw (Table~\ref{tab:population}).}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Related work}
+
+\paragraph{Layer-split and offloaded inference.}
+GPipe~\cite{huang2019gpipe} splits a model into pipeline stages that exchange activations. Petals~\cite{borzunov2022petals}
+serves models such as BLOOM-176B from servers that each hold a span of layers, and compresses the hidden states sent
+between them with dynamic blockwise 8-bit quantisation~\cite{dettmers2022optimizers}. FlexGen~\cite{sheng2023flexgen}
+offloads weights, activations and the KV cache to CPU memory and disk, and compresses weights and the KV cache to 4 bits.
+Split computing~\cite{matsubara2022split} divides a network between a device and an edge server. There, learned
+bottlenecks such as BottleNet~\cite{eshratifar2019bottlenet} shrink the intermediate tensor and retrain the model to
+tolerate the loss. Our codes need no retraining, and two of them are exact.
+
+\paragraph{Activation compression in training.}
+AQ-SGD~\cite{wang2022aqsgd} quantises the change of each example's activations between epochs to 2--4 bits for
+pipeline-parallel fine-tuning over slow networks, with convergence guarantees. Inference has no previous epoch to
+take differences against, and the answer must stay usable after a single pass.
+
+\paragraph{Floating-point compression.}
+General float compressors exploit smoothness or decimal origin. Gorilla~\cite{pelkonen2015gorilla} XORs consecutive
+values of a time series. zfp~\cite{lindstrom2014zfp} codes blocks of smooth arrays at a fixed rate.
+ALP~\cite{afroozeh2024alp} turns decimal-origin doubles into integers. Hidden-state vectors are neither smooth along the
+dimension nor of decimal origin. We found that neither the previous value nor the first value of a token predicts a
+value.
+
+\paragraph{Exponent entropy of neural-network numbers.}
+ZipNN~\cite{hershcovitch2024zipnn} observed that the exponents of model \emph{weights} are highly skewed while their
+mantissas are nearly random. It compresses weights losslessly by separating the exponent and entropy-coding it (about
+17\% for float32 models, 33\% for bf16). We measure the same property in \emph{activations in flight} and exploit it
+differently. Our code has a fixed layout per token, so it needs no Huffman tables. It is coded per token for streaming,
+and it is cheap enough to run on every token of every request.
+
+\paragraph{Outliers.}
+LLM hidden states contain a few very large values in fixed dimensions~\cite{dettmers2022llmint8,sun2024massive}, mostly
+on the first token, which acts as an attention sink~\cite{xiao2024streamingllm}. We see the same: the first token of a
+text is the hardest to code (Section~\ref{sec:eval}).
+
+\section{What a hidden state carries}
+\label{sec:measure}
+
+\paragraph{Data.}
+We run Qwen2.5-1.5B-Instruct~\cite{qwen2025qwen25} ($L=28$, $n=1{,}536$) in float32 on prompts of the form ``Explain $X$ in
+simple words.'' and let it answer greedily (48 tokens). Boundary $b$ denotes the hidden state entering layer $b+1$:
+$b=0$ is the output of the token embedding and $b=28$ is the state after the last layer. We draw token positions at
+random from prompts and answers and record all 29 boundaries of each as raw little-endian float32. The analysis below
+uses 100 random tokens. Section~\ref{sec:eval} uses 5,000 tokens from 100 prompts (8,460 positions read).
+
+\paragraph{Measures.}
+For a field $X$ of the float32 word (sign, 8-bit exponent $e$, the 7 high and the 16 low fraction bits) we estimate the
+Shannon entropy $H(X)=-\sum_v p(v)\log_2 p(v)$ from the pooled values of a boundary. Coding the fields apart costs at
+least
+\begin{equation}
+H_\text{float}\;\approx\;H_\text{sign}+H_\text{exp}+H_\text{hi7}+H_\text{lo16}.
+\end{equation}
+For the precision a position $i$ needs at $d$ decimals we use $B_i=\log_2(2\,|x_i|_{99\%}\,10^{d}+1)$, where
+$|x_i|_{99\%}$ is the 99th percentile of $|x_i|$ over tokens. The spread of a position is its interquartile range
+$Q_{75}(x_i)-Q_{25}(x_i)$, which is robust to the outlier tokens.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figs/field_entropy.pdf}\caption{entropy of each float32 field}\label{fig:fields}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figs/spread_bits.pdf}\caption{spread and bits needed at 3 decimals}\label{fig:spread}\end{subfigure}
+\caption{Hidden states of Qwen2.5-1.5B-Instruct at every boundary (100 random tokens). (a) The exponent carries
+2.7--2.9 bits of its 8, and the fraction bits are nearly full. At $b=0$ the low 16 bits are always zero (bfloat16
+values). (b) The spread grows with depth, and so does the integer width needed at 3 decimals.}
+\label{fig:measure}
+\end{figure}
+
+\paragraph{Findings.}
+Table~\ref{tab:boundaries} and Fig.~\ref{fig:measure} give the numbers.
+\begin{itemize}
+\item \textbf{A value carries about 26.2 of its 32 bits.} The sign carries 1.00 bit, the exponent 2.68--2.93, the 7
+      high fraction bits 6.97 and the 16 low fraction bits 15.4--15.5. All the redundancy is in the exponent. An ideal
+      field-wise code would save about 18\%; a fixed 4-bit exponent saves 12.5\%.
+\item \textbf{Knowing the position barely helps.} Conditioning the exponent on the dimension lowers its entropy only
+      from about 2.85 to 2.52 bits. A per-dimension model is not worth its tables.
+\item \textbf{The embedding output is bfloat16.} At $b=0$ the low 16 bits are always zero, because the embedding table
+      is stored in bf16. A value carries 10.6 bits there.
+\item \textbf{The spread grows with depth.} The median interquartile range is 0.41 after layer 1, about 0.8 in the middle
+      and 4.8 before the last layer. At 3 decimals a position needs 11.2, 12.2 and 14.4 bits on average, and 18.6 at
+      most. The widest positions need about 4 bits more than the narrowest.
+\item \textbf{The first token is an outlier.} The first token of a text reaches values such as 157 and $-41$ where
+      others stay within about $\pm 20$, and thousands at a few dimensions. This matches the massive activations and
+      attention sinks reported elsewhere~\cite{sun2024massive,xiao2024streamingllm}.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Per-boundary measurements (100 random tokens, Qwen2.5-1.5B-Instruct, float32). IQR: median interquartile range
+over positions; $\bar B$, $B_\text{max}$: mean and largest bits a position needs at 3 decimals; $H$: entropy in bits
+of the exponent, high-7 and low-16 fraction fields and their sum; $H_{e|i}$: exponent entropy with the position known.
+Generated from \code{figures/metrics.json}.}
+\label{tab:boundaries}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$b$ & IQR & $\bar B$ & $B_\text{max}$ & $H_\text{exp}$ & $H_\text{hi7}$ & $H_\text{lo16}$ & $H_\text{float}$ & $H_{e|i}$\\
+\midrule
+\inputtable{tables/per_boundary.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The codecs}
+\label{sec:codecs}
+
+A message carries $C$ tokens: a count (uint16), the $C$ token sizes (uint32), then the tokens. Every token begins with a
+codec byte, so a receiver needs no configuration and the codec can change from token to token. An encoder never emits a
+code longer than raw float32 (codec 0, $1+4n$ bytes); it falls back instead. All codes work for any $n$. We checked
+$n\in\{896, 1000, 1536, 2560, 5120, 7168\}$.
+
+\subsection{Planes: lossless (codec 1)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/planes_layout.pdf}
+\caption{The planes layout. The fraction bits and the sign are stored as they are; the exponent becomes a 4-bit tag
+relative to a per-token base.}
+\label{fig:planes}
+\end{figure}
+
+A float32 value is $x=(-1)^s\,2^{e-127}(1+f/2^{23})$. The code splits each word into planes (Fig.~\ref{fig:planes}):
+the low 16 fraction bits ($2n$ bytes), the sign with the 7 high fraction bits ($n$ bytes), and a 4-bit exponent tag per
+value ($\lceil n/2\rceil$ bytes). The tag is the offset of the exponent from a base $b$ chosen per token:
+\begin{align}
+b &= \arg\max_{b}\;\bigl|\{\,i : b \le e_i \le b+14\,\}\bigr|,\\
+t_i &= \begin{cases} e_i-b & \text{if } 0\le e_i-b\le 14,\\ 15 & \text{otherwise; } e_i \text{ follows as an escape byte.}\end{cases}
+\end{align}
+The decoder rebuilds every 32-bit word exactly, including $\pm 0$, subnormals, infinities and NaN payloads. The size is
+\begin{equation}
+2 + 2n + n + \lceil n/2\rceil + \#\text{escapes}\ \text{bytes}
+\end{equation}
+which is 5,378 bytes plus escapes for $n=1{,}536$ (raw: 6,144). The planes for the fraction bits are left uncoded
+because they are nearly incompressible (15.4 of 16 and 6.97 of 7 bits). Entropy-coding them would cost time for well
+under 1\% of size.
+
+\subsection{bf16: lossless when it applies (codec 3)}
+If the low 16 bits of every value of a token are zero, the planes encoder sends the high 16 bits of each value instead:
+$1+2n$ bytes, still exact. This applies to the embedding output of float32 models and to every boundary of models that
+run in bfloat16, which is how most large models are served.
+
+\subsection{fixed12: bounded rounding (codec 2)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fixed12_layout.pdf}
+\caption{The fixed12 layout: the first value exactly, then blocks of 64 integers, each block plain or 12-bit packed.}
+\label{fig:fixed12}
+\end{figure}
+
+Each value is rounded to $d$ decimals; the first value of the token is sent exactly:
+\begin{align}
+q_i &= \operatorname{round}_\text{even}\!\left(x_i\,10^{d}\right),\qquad \hat x_i = q_i/10^{d},\qquad |x_i-\hat x_i|\le \tfrac12\,10^{-d} + \tfrac12\,\mathrm{ulp}(\hat x_i).
+\end{align}
+The second term is the rounding of $\hat x_i$ back to float32. It matters only for large values: at $|\hat x_i|\approx 1000$
+it is $3\cdot 10^{-5}$.
+The integers go in blocks of 64 (Fig.~\ref{fig:fixed12}). A block is stored plain in the narrowest width $w\in\{1,2,4\}$
+bytes that holds all of its codes, or as 12-bit codes (two per three bytes) with values outside $\pm 2047$ escaped,
+whichever is smaller:
+\begin{equation}
+\text{size}_\text{block}=\min\bigl(64\,w,\; 96 + w\cdot\#\{i: |q_i|>2047\}\bigr).
+\end{equation}
+The 12-bit width matches the measurement: at 3 decimals most positions need 11--13 bits (Table~\ref{tab:boundaries}).
+If the whole token would not be smaller than its planes code, the planes code is sent, so the token stays exact.
+
+A variant used in the system experiments (Section~\ref{sec:system}) codes each value against the token's first value,
+$q_i=\operatorname{round}((x_i-x_0)10^d)$, in blocks of 8-, 16- or 32-bit integers. It has the same error bound. It was
+implemented as CUDA kernels inside the inference graph, so the CPU never touches the values. Coding against the previous
+value instead gave the same size, because the values are not ordered.
+
+\section{Calibrating the decimals}
+\label{sec:calib}
+
+Rounding errors pass through every later layer, so the right $d$ depends on the boundary. The calibration runs once per
+model. The model answers 12 prompts greedily (48 tokens), and these are the gold answers; each position of prompt and
+answer gets its gold next token. (1) For each boundary alone, we try $d=1,2,3,\dots$ and keep the smallest $d$ whose
+next token equals the gold at a target share of positions (the \emph{precision}, e.g.\ 100\%). If no $d$ qualifies,
+the boundary uses planes. (2) With all boundaries coded at once, while the target is not met, we add one decimal at the
+third of the boundaries that came closest to failing. The gold answers are regenerated with every boundary coded and
+compared. The result is one code per boundary, saved to a file that the workers read.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Size over 5,000 tokens}
+
+We coded 5,000 tokens (100 prompts; each token at all 29 boundaries) one token at a time; Table~\ref{tab:population}
+and Fig.~\ref{fig:population} show the result. Every planes round trip checked was bit-exact, and every fixed12 round trip
+stayed within its bound. At 3 and 4 decimals the first token of a text (\POPSINKS{} of the 5,000) never fits
+fixed12 below its planes size, so the encoder sends it exactly with planes at every boundary. At 2 decimals it is
+rounded like the others. The 2-decimal code averages 2,332 bytes a token (38.0\%). Its fidelity is lower (Section~\ref{sec:fidelity}).
+
+\begin{table}[t]
+\centering\small
+\caption{Size of one token's code over 5,000 tokens of Qwen2.5-1.5B-Instruct (boundaries 1--28; raw 6,144 bytes a token).
+Bytes: mean bytes a token; then the size of one token over all its boundaries as a percentage of raw: mean, median, 5th--95th
+percentile, range, and the mean without the first token of a text (\POPSINKS{} of the 5,000). Generated by
+\code{paper/population\_stats.py}.}
+\label{tab:population}
+\begin{tabular}{lrrrrrr}
+\toprule
+code & bytes & mean \% & median \% & p5--p95 \% & range \% & mean w/o sink \%\\
+\midrule
+\inputtable{tables/population.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figs/bytes_by_boundary.pdf}\caption{mean size by boundary}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figs/ratio_hist.pdf}\caption{size of each token over all boundaries}\end{subfigure}
+\caption{Coded size over 5,000 tokens. (a) planes is flat at 87.6\% of raw (50\% at $b=0$, where the bf16 path applies). fixed12
+follows the growing spread. (b) planes costs nearly the same for every token, while fixed12 depends on the token.}
+\label{fig:population}
+\end{figure}
+
+The lossless saving is 12.5\% per token. Over whole files of tokens it is 13.7\%, because boundary 0 is coded at 50\% by the
+bf16 path. The planes size varies little from token to token (\POPPLANESRANGE), because only escaped exponents add bytes.
+fixed12 follows the values' range: tokens with many near-zero values compress best, and the attention-sink token worst.
+Ranked by fixed12 size at 3 decimals, the 100 smallest tokens average 41.5\% of raw and the 100 largest 64.1\%. Of the
+100 largest, 51 are the \code{<|im\_start|>} token at position 0. The same ranking under planes puts the extremes only
+0.1 point apart (86.3\% and 86.4\%).
+
+Coding and decoding one token in C on one CPU core took 12--21\,\textmu{}s for $n=896$ to $7{,}168$, using the machine's
+vector instructions.
+
+\subsection{Fidelity}\label{sec:fidelity}
+
+\paragraph{Per position.}
+With every one of the 28 boundaries coded at once (each crossing rounded), the fixed-point code at 3 decimals gave the
+same next token as the uncoded model at all 667 positions of a teacher-forced test (prompts and the model's own answers fed back). At 2 decimals it matched 98.2--99.7\% of
+positions, depending on whether values were coded against the first or the previous value.
+
+\paragraph{Whole answers.}
+Per-position agreement overstates fidelity, because a near tie flips one token and the rest of the answer diverges.
+Over 311 greedy answers with every boundary coded, 3 decimals kept 303--306 answers identical, depending on the variant.
+The calibrated per-boundary code kept 310, and planes kept all 311. The calibration itself shows the same effect
+(Table~\ref{tab:calib}): at precision 99\%, 99.24\% of positions matched but only 11 of 12 answers. Where answers must
+be identical, use the lossless codes.
+
+\begin{table}[t]
+\centering\small
+\caption{Calibration results (all boundaries coded at once; 12 prompts, or 2 for Qwen3.5-4B). Size is the mean bytes a token
+over the boundaries, as a share of raw.}
+\label{tab:calib}
+\begin{tabular}{lrrrrr}
+\toprule
+model & $n$ & precision & next token = gold & answers identical & size\\
+\midrule
+Qwen2.5-1.5B-Instruct (fp32) & 1,536 & 100\% & 100.00\% of 918 & 12 of 12 & 69.0\%\\
+Qwen2.5-1.5B-Instruct (fp32) & 1,536 & 99\% & 99.24\% of 918 & 11 of 12 & 37.3\%\\
+Qwen2.5-0.5B-Instruct (fp32) & 896 & 100\% & 100.00\% of 990 & 12 of 12 & 42.4\%\\
+Qwen3.5-4B (bf16)$^\ast$ & 2,560 & 100\% & 100.00\% of 52 & 2 of 2 & 49.7\%\\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^\ast$ Quick check: 5 boundaries tried, the rest lossless bf16.}
+\end{tabular}
+\end{table}
+
+\paragraph{bfloat16 models.}
+Rounding to decimals does not suit models that already compute in bf16. Their values carry about 3 significant digits,
+and a rounded value cast back to bf16 can land on a neighbouring bf16 number. Even 4 decimals kept only 94--98\% of next
+tokens at some boundaries. For these models the exact bf16 code (50\%) is the natural choice. The calibration falls back
+to it where fixed12 does not reach the target.
+
+\subsection{A two-GPU split over Ethernet}
+\label{sec:system}
+
+\paragraph{Setup.}
+Qwen2.5-1.5B-Instruct (float32) runs on two machines, one with an RTX 3080 and one with an RTX 4060 Ti, joined by
+1\,Gb/s Ethernet over TCP. Each machine keeps the KV cache of its own layers only, and requests are merged into shared
+forward passes. We test two splits. \emph{Odd/even} puts the odd layers on one GPU and the even layers on the other, so
+every boundary crosses the link (28 crossings per token). This is the stress case for the link. \emph{Contiguous} splits
+layers 1--14 and 15--28 (2 crossings per token). Traffic is read from the network card's counters before and after each
+run. Each configuration answers 60 questions one at a time, then 311 with 32 in flight. ``Same'' counts answers identical
+to the whole model on one GPU.
+
+\begin{table}[t]
+\centering\small
+\caption{Two GPUs over 1\,Gb/s Ethernet, Qwen2.5-1.5B-Instruct. tok/s: tokens a second. Rows marked GPU use the
+fixed-point code as CUDA kernels in the inference graph. Rows marked C use the published codec called token by token from Python.
+Each block is a separate run with its own float32 baseline. Same: identical answers of 60 single requests; of 311 at 32 in flight.}
+\label{tab:system}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+split & wire code & \multicolumn{2}{c}{tok/s: 1 req.\ / 32} & link (32) & traffic & same (60; 311)\\
+\midrule
+odd/even & float32 & 78.2 & 582 & 988\,Mbit/s & -- & 60; 311\\
+odd/even & fixed point, $d=3$ (GPU) & 74.2 & \textbf{664} & 591\,Mbit/s & $-47\%$ & 60; 303\\
+\midrule
+odd/even & float32 & 84.9 & 560 & 951\,Mbit/s & -- & 60; 311\\
+odd/even & planes (C) & 70.4 & 454 & 677\,Mbit/s & $-12\%$ & 60; 311\\
+odd/even & fixed12, $d=3$ (C) & 71.2 & 502 & 380\,Mbit/s & $-55\%$ & 59; 306\\
+odd/even & calibrated, precision 100 (C) & 75.7 & 410 & 481\,Mbit/s & $-31\%$ & 60; 310\\
+\midrule
+1--14 / 15--28 & float32 & 202.1 & 1,876 & 117\,Mbit/s & -- & 60; 311\\
+1--14 / 15--28 & planes (C) & 199.4 & \textbf{2,018} & 110\,Mbit/s & $-12\%$ & 60; 311\\
+1--14 / 15--28 & fixed point, $d=3$ (GPU) & 198.6 & 1,838 & 59\,Mbit/s & $-50\%$ & 60; 311\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+Table~\ref{tab:system} gives the results.
+\begin{itemize}
+\item \textbf{When the link is the bottleneck, the codes pay if they run on the GPU.} On odd/even with 32 in flight,
+      float32 loads the link to 988\,Mbit/s in both directions combined (51\% out, 48\% in). The GPU fixed-point
+      code cut this to 591\,Mbit/s and raised throughput by 14\% (582 to 664 tokens a second).
+\item \textbf{CPU coding called per token from Python costs more than it saves.} The same sizes coded by the C library,
+      called token by token from Python, lowered throughput on odd/even (410--502 against 560), although the traffic fell by
+      12--55\%. The coding has to sit next to the data, inside the GPU graph.
+\item \textbf{With one request, latency dominates.} A single request uses 3--7\% of the link. Its cost is the 28
+      hand-offs per token, not their size, so no code makes it faster.
+\item \textbf{On the contiguous split the link is never busy} (at most about 12\%). The codes halve the traffic and
+      change little else.
+\item \textbf{Exactness.} planes kept every answer on both splits. The calibrated code kept 310 of 311, which shows that
+      100\% on 12 calibration prompts is a measurement, not a guarantee.
+\end{itemize}
+
+\section{Discussion}
+
+\paragraph{Other links.}
+The byte savings do not depend on the link. The same hidden state crosses PCIe when layers are offloaded to CPU memory,
+and PCIe peer-to-peer or NVLink when a model is split across GPUs in one machine. On such links the saving in time is
+much harder to get, because the link is fast and any CPU involvement costs more than the bytes saved. The codes would
+have to be fused into the kernels that write and read the hidden state, as the GPU fixed-point code was here. We have not
+measured these cases.
+
+\paragraph{What is left on the table.}
+Field-wise entropy coding could reach about 18\% losslessly against 12.5\% for planes, at the cost of variable-length
+coding. For lossy codes, the per-position spread differs by about 4 bits between the narrowest and widest dimensions, so
+a per-dimension width could save more than a per-block one. The attention-sink token could be sent losslessly while the
+other tokens are rounded.
+
+\paragraph{Limitations.}
+One model (Qwen2.5-1.5B-Instruct) was measured in depth. The other models were checked for codec correctness and
+calibration only. The entropy estimates use 100 tokens per boundary, which is too few for the entropy of single
+positions at 3 decimals (it saturates at $\log_2 100$). The calibration uses 12 prompts. The prompts share one template,
+and many of the best-ranked tokens are the same system-prompt token in different prompts. The system results come from
+one pair of consumer GPUs on one 1\,Gb/s link, with greedy decoding.
+
+\section{Conclusion}
+
+A float32 hidden state between transformer layers carries about 26 of its 32 bits, and almost all the slack is in the
+exponent. A per-token 4-bit exponent offset removes 12.5\% exactly, and the bf16 path removes 50\% exactly where it
+applies; both are safe defaults for any model. Rounding to a calibrated number of decimals removes more than half of the
+traffic, but it changes a few answers in a few hundred, so it is a choice to measure, not a free win. On a link-bound
+split the gain appears only when the codec runs where the data is. In our setup that meant on the GPU.
+
+\section*{Code and data availability}
+The codecs (C, with Python bindings and prebuilt libraries for macOS arm64 and Linux x86-64), the capture, analysis and
+verification scripts, the scripts that produce this paper's figures and tables, and four folders of 100 recorded tokens
+each (best and worst by planes and by fixed12) are at
+\url{https://github.com/igor-podpalchenko/ai-cross-layer-activation-compression}, under the PolyForm Noncommercial
+License 1.0.0.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

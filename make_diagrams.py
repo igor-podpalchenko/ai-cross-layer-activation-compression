@@ -3,8 +3,9 @@
 # Licensed under the PolyForm Noncommercial License 1.0.0 (LICENSE.md); commercial use requires a separate license (COMMERCIAL.md).
 """Draw the README's explanatory diagrams and formula images into docs/ (matplotlib only, formulas in mathtext).
 
-    python3 make_diagrams.py           # -> docs/*.png"""
-import os
+    python3 make_diagrams.py                               # -> docs/*.png
+    python3 make_diagrams.py --format pdf --out paper/figs # the three diagrams as vector PDF (the paper)"""
+import argparse, os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -13,7 +14,7 @@ from matplotlib.patches import FancyBboxPatch
 INK, INK2, SURF, LINE = "#0b0b0b", "#52514e", "#fcfcfb", "#c9c8c2"
 S = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 plt.rcParams.update({"figure.facecolor": SURF, "savefig.facecolor": SURF, "text.color": INK, "font.size": 11, "mathtext.fontset": "cm"})
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "docs")
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "docs"); EXT = "png"
 
 def box(ax, x, y, w, h, text, color, tc="white", fs=10):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", facecolor=color, edgecolor=SURF, linewidth=2))
@@ -36,7 +37,7 @@ def pipeline():
     ax.text(6, 0.45, "Lossless: the next layers see exactly the same numbers.   Fixed-point: each value moves by at most 0.5 x 10^-d (3 decimals: 0.0005).",
             ha="center", fontsize=9.5, color=INK)
     ax.set_title("Where the codec sits: between two parts of a model split across machines, GPUs or RAM and VRAM", fontsize=12, fontweight="bold")
-    fig.savefig(os.path.join(OUT, "pipeline.png"), dpi=150, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(os.path.join(OUT, f"pipeline.{EXT}"), dpi=150, bbox_inches="tight"); plt.close(fig)
 
 def planes():
     fig, ax = plt.subplots(figsize=(12, 4.6)); ax.set_xlim(0, 32); ax.set_ylim(-3.2, 3); ax.axis("off")
@@ -56,7 +57,7 @@ def planes():
             ha="center", fontsize=9.5, color=INK2)
     ax.text(16, -2.85, "use ~2.8 bits of exponent entropy, so 4 bits nearly always suffice: 3.5 bytes a value instead of 4, every bit kept", ha="center", fontsize=9.5, color=INK2)
     ax.set_title("Lossless planes: the float32 split into fields, the exponent stored as a 4-bit offset", fontsize=12, fontweight="bold")
-    fig.savefig(os.path.join(OUT, "planes_layout.png"), dpi=150, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(os.path.join(OUT, f"planes_layout.{EXT}"), dpi=150, bbox_inches="tight"); plt.close(fig)
 
 def fixed12():
     fig, ax = plt.subplots(figsize=(12, 4.2)); ax.set_xlim(0, 32); ax.set_ylim(-2.6, 3); ax.axis("off")
@@ -68,7 +69,7 @@ def fixed12():
     ax.text(7.7, -1.1, "or", ha="center", fontsize=10, color=INK2); ax.text(16, -1.9, "each block takes whichever is smaller; a code outside +/-2047 is written as 0x800 and its full value follows in the escapes",
             ha="center", fontsize=9.5, color=INK)
     ax.set_title("fixed12: values rounded to d decimals, integers packed 12 bits each", fontsize=12, fontweight="bold")
-    fig.savefig(os.path.join(OUT, "fixed12_layout.png"), dpi=150, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(os.path.join(OUT, f"fixed12_layout.{EXT}"), dpi=150, bbox_inches="tight"); plt.close(fig)
 
 def formulas(name, title, lines, h=None):
     k = len(lines); fig = plt.figure(figsize=(12, 1.0 + 0.8 * k)); fig.text(0.02, 1 - 0.35 / fig.get_figheight(), title, fontsize=12.5, fontweight="bold", va="center")
@@ -78,7 +79,11 @@ def formulas(name, title, lines, h=None):
     fig.savefig(os.path.join(OUT, name), dpi=150, bbox_inches="tight", pad_inches=0.2); plt.close(fig)
 
 def main():
+    global OUT, EXT
+    ap = argparse.ArgumentParser(); ap.add_argument("--format", choices=["png", "pdf"], default="png"); ap.add_argument("--out", default=OUT)
+    A = ap.parse_args(); OUT, EXT = os.path.abspath(A.out), A.format
     os.makedirs(OUT, exist_ok=True); pipeline(); planes(); fixed12()
+    if EXT == "pdf": print("->", OUT); return                                   # the paper writes its formulas in LaTeX
     formulas("formula_float32.png", "A float32 value and the planes code", [
         (r"$x = (-1)^{s}\, 2^{\,e-127}\, \left(1 + \frac{f}{2^{23}}\right)$", "the IEEE binary32 value: sign s, exponent e, fraction f"),
         (r"$t_i = e_i - b \quad \mathrm{if}\ \ 0 \leq e_i - b \leq 14$", "the 4-bit exponent tag; b chosen per token"),

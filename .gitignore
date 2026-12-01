@@ -10,3 +10,9 @@ __pycache__/
 *.pyc
 build/
 .DS_Store
+# the paper's LaTeX build files (paper/ai-cross-layer-activation-compression.pdf is the kept copy)
+paper/main.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg

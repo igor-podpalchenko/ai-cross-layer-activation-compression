@@ -1,0 +1,124 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Huang et~al.(2019)Huang, Cheng, Bapna, Firat, Chen, Chen, Lee, Ngiam,
+  Le, Wu, and Chen]{huang2019gpipe}
+Yanping Huang, Youlong Cheng, Ankur Bapna, Orhan Firat, Mia~Xu Chen, Dehao
+  Chen, HyoukJoong Lee, Jiquan Ngiam, Quoc~V. Le, Yonghui Wu, and Zhifeng Chen.
+\newblock {GPipe}: Efficient training of giant neural networks using pipeline
+  parallelism.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2019.
+\newblock arXiv:1811.06965.
+
+\bibitem[Borzunov et~al.(2022)Borzunov, Baranchuk, Dettmers, Ryabinin, Belkada,
+  Chumachenko, Samygin, and Raffel]{borzunov2022petals}
+Alexander Borzunov, Dmitry Baranchuk, Tim Dettmers, Max Ryabinin, Younes
+  Belkada, Artem Chumachenko, Pavel Samygin, and Colin Raffel.
+\newblock {Petals}: Collaborative inference and fine-tuning of large models.
+\newblock \emph{arXiv preprint arXiv:2209.01188}, 2022.
+
+\bibitem[Matsubara et~al.(2022)Matsubara, Levorato, and
+  Restuccia]{matsubara2022split}
+Yoshitomo Matsubara, Marco Levorato, and Francesco Restuccia.
+\newblock Split computing and early exiting for deep learning applications:
+  Survey and research challenges.
+\newblock \emph{ACM Computing Surveys}, 55\penalty0 (5):\penalty0 90:1--90:30,
+  2022.
+\newblock arXiv:2103.04505.
+
+\bibitem[Sheng et~al.(2023)Sheng, Zheng, Yuan, Li, Ryabinin, Chen, Liang,
+  R{\'e}, Stoica, and Zhang]{sheng2023flexgen}
+Ying Sheng, Lianmin Zheng, Binhang Yuan, Zhuohan Li, Max Ryabinin, Beidi Chen,
+  Percy Liang, Christopher R{\'e}, Ion Stoica, and Ce~Zhang.
+\newblock {FlexGen}: High-throughput generative inference of large language
+  models with a single {GPU}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
+\newblock arXiv:2303.06865.
+
+\bibitem[Dettmers et~al.(2022{\natexlab{a}})Dettmers, Lewis, Shleifer, and
+  Zettlemoyer]{dettmers2022optimizers}
+Tim Dettmers, Mike Lewis, Sam Shleifer, and Luke Zettlemoyer.
+\newblock 8-bit optimizers via block-wise quantization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022{\natexlab{a}}.
+\newblock arXiv:2110.02861.
+
+\bibitem[Wang et~al.(2022)Wang, Yuan, Rimanic, He, Dao, Chen, R{\'e}, and
+  Zhang]{wang2022aqsgd}
+Jue Wang, Binhang Yuan, Luka Rimanic, Yongjun He, Tri Dao, Beidi Chen,
+  Christopher R{\'e}, and Ce~Zhang.
+\newblock Fine-tuning language models over slow networks using activation
+  quantization with guarantees.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022.
+\newblock arXiv:2206.01299.
+
+\bibitem[Eshratifar et~al.(2019)Eshratifar, Esmaili, and
+  Pedram]{eshratifar2019bottlenet}
+Amir~Erfan Eshratifar, Amirhossein Esmaili, and Massoud Pedram.
+\newblock {BottleNet}: A deep learning architecture for intelligent mobile
+  cloud computing services.
+\newblock \emph{arXiv preprint arXiv:1902.01000}, 2019.
+
+\bibitem[Pelkonen et~al.(2015)Pelkonen, Franklin, Teller, Cavallaro, Huang,
+  Meza, and Veeraraghavan]{pelkonen2015gorilla}
+Tuomas Pelkonen, Scott Franklin, Justin Teller, Paul Cavallaro, Qi~Huang,
+  Justin Meza, and Kaushik Veeraraghavan.
+\newblock Gorilla: A fast, scalable, in-memory time series database.
+\newblock \emph{Proceedings of the VLDB Endowment}, 8\penalty0 (12):\penalty0
+  1816--1827, 2015.
+
+\bibitem[Lindstrom(2014)]{lindstrom2014zfp}
+Peter Lindstrom.
+\newblock Fixed-rate compressed floating-point arrays.
+\newblock \emph{IEEE Transactions on Visualization and Computer Graphics},
+  20\penalty0 (12):\penalty0 2674--2683, 2014.
+
+\bibitem[Afroozeh et~al.(2024)Afroozeh, Kuff{\'o}, and Boncz]{afroozeh2024alp}
+Azim Afroozeh, Leonardo Kuff{\'o}, and Peter Boncz.
+\newblock {ALP}: Adaptive lossless floating-point compression.
+\newblock In \emph{Proceedings of the ACM on Management of Data (SIGMOD)},
+  2024.
+
+\bibitem[Hershcovitch et~al.(2024)Hershcovitch, Wood, Choshen, Girmonsky,
+  Leibovitz, Ennmouri, Malka, Chin, Sundararaman, and
+  Harnik]{hershcovitch2024zipnn}
+Moshik Hershcovitch, Andrew Wood, Leshem Choshen, Guy Girmonsky, Roy Leibovitz,
+  Ilias Ennmouri, Michal Malka, Peter Chin, Swaminathan Sundararaman, and Danny
+  Harnik.
+\newblock {ZipNN}: Lossless compression for {AI} models.
+\newblock \emph{arXiv preprint arXiv:2411.05239}, 2024.
+
+\bibitem[Dettmers et~al.(2022{\natexlab{b}})Dettmers, Lewis, Belkada, and
+  Zettlemoyer]{dettmers2022llmint8}
+Tim Dettmers, Mike Lewis, Younes Belkada, and Luke Zettlemoyer.
+\newblock {LLM.int8()}: 8-bit matrix multiplication for transformers at scale.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022{\natexlab{b}}.
+\newblock arXiv:2208.07339.
+
+\bibitem[Sun et~al.(2024)Sun, Chen, Kolter, and Liu]{sun2024massive}
+Mingjie Sun, Xinlei Chen, J.~Zico Kolter, and Zhuang Liu.
+\newblock Massive activations in large language models.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2024.
+\newblock arXiv:2402.17762.
+
+\bibitem[Xiao et~al.(2024)Xiao, Tian, Chen, Han, and
+  Lewis]{xiao2024streamingllm}
+Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis.
+\newblock Efficient streaming language models with attention sinks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2309.17453.
+
+\bibitem[{Qwen Team}(2024)]{qwen2025qwen25}
+{Qwen Team}.
+\newblock Qwen2.5 technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\end{thebibliography}

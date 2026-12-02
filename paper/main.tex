@@ -45,7 +45,9 @@ positions of a teacher-forced test (prompts and the model's own answers fed back
 A per-boundary calibration of the decimals against gold answers kept 310 of 311. On a two-GPU split over 1\,Gb/s
 Ethernet with every boundary crossing the link, a 3-decimal code run on the GPU cut the link load from 988 to
 591\,Mbit/s and raised throughput by 14\% at 32 concurrent requests. The same codes run on the CPU, called token by
-token, lowered throughput despite the smaller transfers. Code and data are public.
+token, lowered throughput despite the smaller transfers. Applied to the model's own bf16 attention weights
+(308.4\,MB), planes is lossless at 75.1\% of the stored size; entropy coding of the exponent reaches 67.1\%, while
+fixed-point codes cannot be exact on weights. Code and data are public.
 \end{abstract}
 
 \section{Introduction}
@@ -76,6 +78,8 @@ be removed with no change at all, and what does a bounded rounding cost in answe
 \item A one-time calibration that picks the decimals per boundary against gold answers (Section~\ref{sec:calib}).
 \item Measurements on 5,000 tokens and on a real two-GPU split over Ethernet, reporting answer fidelity on whole
       generated answers, not only per-position agreement (Section~\ref{sec:eval}).
+\item The same codes applied to the model's weights, every row of a weight matrix coded like a token, against general
+      and entropy coders on the same tensors (Section~\ref{sec:weights}).
 \end{enumerate}
 
 \begin{figure}[t]
@@ -405,6 +409,59 @@ Table~\ref{tab:system} gives the results.
       100\% on 12 calibration prompts is a measurement, not a guarantee.
 \end{itemize}
 
+\section{The same codes on the weights}
+\label{sec:weights}
+
+A weight matrix is a stack of rows of $n$ values, like a batch of hidden states, so the codes apply unchanged with one
+row in place of one token. The weights of Qwen2.5-1.5B-Instruct are stored as bf16, so planes is adapted. Each weight
+keeps its sign and 7 fraction bits in one byte, and its exponent becomes a 4-bit tag against the row's own base, with
+the same escapes: 12 bits instead of 16, plus a base byte per row. We coded every attention tensor (the q, k, v and o
+projections and the q, k, v biases of all 28 layers: 154,198,016 weights, 308.4\,MB) into one file, read it back and
+compared every weight bit for bit. Table~\ref{tab:weights} compares it with general-purpose and entropy coders on the
+same tensors, each tensor coded on its own and the sizes summed with their tables.
+
+\begin{table}[t]
+\centering
+\caption{Qwen2.5-1.5B-Instruct attention weights (154.2\,M bf16 values), coded by tensor. ``Adaptive'': the exact
+code length of an adaptive arithmetic coder with Krichevsky--Trofimov counts, best context (exponent given the previous
+exponent in the row; contexts of row, column or the whole 16-bit value did no better). fixdelta at $d$ decimals is
+lossy: ``exact'' is the share of weights that round back to the stored bf16 value.}
+\label{tab:weights}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Method & MB & \% of bf16 & Lossless \\
+\midrule
+bf16 as stored & 308.4 & 100.0 & -- \\
+zstd $-19$ & 241.0 & 78.2 & yes \\
+\textbf{planes for bf16 (ours)} & \textbf{231.5} & \textbf{75.1} & yes, checked \\
+xz $-9$e & 222.4 & 72.1 & yes \\
+exponent and sign+fraction streams, zstd & 207.1 & 67.2 & yes \\
+Huffman exponent, sign and fraction as is & 206.8 & 67.1 & yes \\
+adaptive arithmetic, best context & 204.8 & 66.4 & yes \\
+\midrule
+fixdelta (ours), $d=3$ & 186.9 & 60.6 & no (12.0\% exact) \\
+fixdelta (ours), $d=2$ & 157.2 & 51.0 & no (1.2\% exact) \\
+fixdelta, $d=5$, misses sent as escapes & 333.8 & 108.2 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weights repeat the activations' structure in a sharper form. The exponent carries 2.69 of its 8 bits, and sign and
+fraction carry 7.95 of 8, so the lossless floor is about 10.6 bits per weight (66.4\%), the 33\% saving that ZipNN
+reports for bf16 models~\cite{hershcovitch2024zipnn}. Planes reaches 75.1\%. Only 0.016\% of the weights needed an
+escape. The whole gap to the floor is the fixed 4-bit tag spending 1.3 bits more than the exponent carries; an
+entropy-coded tag would close it. The bf16 file compresses further than the float32 hidden states (67\% against about
+83\%), because bf16 has already dropped the 16 low fraction bits, which are noise, and kept the exponent, where the
+redundancy is.
+
+Fixed-point codes do not carry over. A decimal step never matches the binary grid of bf16, so a weight comes back exact
+only when the step is below half its bf16 spacing. At 5 decimals 96.5\% of the weights do, but the codes then need
+2 bytes (101\% of bf16, 108\% with the misses sent as escapes). At 3 decimals fixdelta takes 60.6\% with an error of
+0.29\% relative RMS, about bf16's own rounding; we have not measured whether answers survive it. The differences cost
+bytes: plain rounding takes 53.4\% at 3 decimals, because neighbouring weights in a row are unrelated, as the values of a
+hidden state are.
+
 \section{Discussion}
 
 \paragraph{Other links.}
@@ -415,8 +472,12 @@ have to be fused into the kernels that write and read the hidden state, as the G
 measured these cases.
 
 \paragraph{What is left on the table.}
-Field-wise entropy coding could reach about 18\% losslessly against 12.5\% for planes, at the cost of variable-length
-coding. For lossy codes, the per-position spread differs by about 4 bits between the narrowest and widest dimensions, so
+On a second capture of 10,000 tokens (the same 100 prompts and 100 new ones, models fitted on one half and measured on the
+other), the best lossless per-token model, a per-dimension Student-$t$ scaled by the token with the previous token as
+context, took 26.3 bits per value (82.2\% of raw) against 28.0 for planes. A static Huffman code for the exponent,
+encoded and decoded, took 26.8 (83.8\%). The 23 fraction bits carry 22.8 bits of entropy, so no per-token model gets
+much below 82\%. The larger lossless saving is structural: 32\% of the sampled tokens were exact copies of others,
+the shared system-prompt prefix, which a receiver could cache and the sender replace by a reference. For lossy codes, the per-position spread differs by about 4 bits between the narrowest and widest dimensions, so
 a per-dimension width could save more than a per-block one. The attention-sink token could be sent losslessly while the
 other tokens are rounded.
 
@@ -432,12 +493,15 @@ one pair of consumer GPUs on one 1\,Gb/s link, with greedy decoding.
 A float32 hidden state between transformer layers carries about 26 of its 32 bits, and almost all the slack is in the
 exponent. A per-token 4-bit exponent offset removes 12.5\% exactly, and the bf16 path removes 50\% exactly where it
 applies; both are safe defaults for any model. Rounding to a calibrated number of decimals removes more than half of the
-traffic, but it changes a few answers in a few hundred, so it is a choice to measure, not a free win. On a link-bound
+traffic, but it changes a few answers in a few hundred, so it is a choice to measure, not a free win. On bf16 weights
+the same planes layout is lossless at 75.1\%, within 9 points of the best entropy coders, while fixed-point codes are not
+exact there. On a link-bound
 split the gain appears only when the codec runs where the data is. In our setup that meant on the GPU.
 
 \section*{Code and data availability}
 The codecs (C, with Python bindings and prebuilt libraries for macOS arm64 and Linux x86-64), the capture, analysis and
-verification scripts, the scripts that produce this paper's figures and tables, and four folders of 100 recorded tokens
+verification scripts, the scripts that produce this paper's figures and tables, the weight coders of
+Section~\ref{sec:weights}, and four folders of 100 recorded tokens
 each (best and worst by planes and by fixed12) are at
 \url{https://github.com/igor-podpalchenko/ai-cross-layer-activation-compression}, under the PolyForm Noncommercial
 License 1.0.0.

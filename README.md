@@ -4,6 +4,11 @@ Lossless and lossy codecs for the hidden states that cross between LLM layers, f
 GPUs or memories: **bit-exact −14%, bf16 −50%, up to 2.4× smaller at 3 decimals.** Less traffic over the network,
 between RAM and VRAM, and from one GPU's VRAM to another's.
 
+**Weights compression too:** the same lossless planes code compacts a model's bf16 weights by row. Qwen2.5-1.5B's
+attention weights go from 308.4 MB to **231.5 MB (−25%), bit for bit** ([The weights too](#the-weights-too-qwen25-15b-attention)).
+
+Paper: [paper/ai-cross-layer-activation-compression.pdf](paper/ai-cross-layer-activation-compression.pdf).
+
 ![where the codec sits](docs/pipeline.png)
 
 ## Why it works, in plain words
@@ -75,6 +80,7 @@ values. Only the network case is measured here; the RAM ↔ VRAM and VRAM ↔ VR
 | `weights/fixdelta_weights.py` | the fixdelta / fixed / firstref codes on weight rows, at 1-6 decimals: size, exact share, error |
 | `weights/weights_lossless.py` | the reference compressors on the same tensors: zstd, xz, split streams, Huffman, adaptive arithmetic coding |
 | `weights/README.md` | the weights results in full |
+| `paper/` | the paper (PDF, LaTeX source, arXiv bundle) and the scripts behind its numbers: see `paper/README.md` |
 
 Requirements: Python 3.9+ and NumPy (compression, verification); matplotlib (figures); PyTorch and transformers
 (only for `capture_activations.py`).

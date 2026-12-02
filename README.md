@@ -71,6 +71,10 @@ values. Only the network case is measured here; the RAM ↔ VRAM and VRAM ↔ VR
 | `make_diagrams.py` | the diagrams and formula images in `docs/` |
 | `best-results/`, `worst-results/`, `best-results-fixed12/`, `worst-results-fixed12/` | 100 samples each (29 boundaries × 100 × 1,536 float32) with manifests and figures |
 | `figures/` | the measurements on 100 random samples |
+| `weights/compact_weights.py` | planes for bf16 weights: compact a model's weight tensors into one `.pl16` file, read it back and check it bit for bit |
+| `weights/fixdelta_weights.py` | the fixdelta / fixed / firstref codes on weight rows, at 1-6 decimals: size, exact share, error |
+| `weights/weights_lossless.py` | the reference compressors on the same tensors: zstd, xz, split streams, Huffman, adaptive arithmetic coding |
+| `weights/README.md` | the weights results in full |
 
 Requirements: Python 3.9+ and NumPy (compression, verification); matplotlib (figures); PyTorch and transformers
 (only for `capture_activations.py`).
@@ -183,6 +187,35 @@ system-line token in different prompts, so they are identical copies.
 To make samples again: `python3 capture_activations.py --prompts 100 --samples 5000 --out samples_5000` (891 MB,
 2 min 13 s on an Apple M-series GPU), then `python3 select_samples.py samples_5000` (and with `--codec fixed12
 --decimals 3 --best best-results-fixed12 --worst worst-results-fixed12`).
+
+## The weights too: Qwen2.5-1.5B attention
+
+The same codes, applied to the model's weights instead of its hidden states. Every row of a weight matrix is coded the way a token is.
+The tensors are all of `self_attn`: q/k/v/o weights and q/k/v biases, 28 layers, 154,198,016 weights, 308.4 MB as stored (bf16).
+
+| method | MB | % of bf16 | lossless |
+|---|---|---|---|
+| bf16 as stored | 308.4 | 100% | — |
+| zstd −19 | 241.0 | 78.2% | yes |
+| **planes for bf16 (ours)** | **231.5** | **75.1%** | **yes**, file read back bit for bit |
+| xz −9e | 222.4 | 72.1% | yes |
+| exponent and sign+fraction as two byte streams, then zstd | 207.1 | 67.2% | yes |
+| Huffman code on the exponent, sign and fraction as they are | 206.8 | 67.1% | yes |
+| adaptive arithmetic coding, best context | 204.8 | 66.4% | yes |
+| fixdelta (ours), 3 decimals | 186.9 | 60.6% | no: 12% of weights exact, each within 0.0005 |
+| fixdelta (ours), 2 decimals | 157.2 | 51.0% | no: 1.2% exact, each within 0.005 |
+
+    python3 weights/compact_weights.py <model dir>        # -> weights/<model>.self_attn.pl16 (231,531,739 bytes), read back and checked
+    python3 weights/fixdelta_weights.py <model dir>       # fixdelta, fixed, firstref at 1-6 decimals
+    python3 weights/weights_lossless.py <model dir>       # the reference compressors
+
+- **planes for bf16** keeps each weight's sign and 7 fraction bits in one byte. The exponent becomes a 4-bit tag against the row's own base. That is 12 bits instead of 16, plus a base byte a row and an escape byte for the 0.016% of weights outside the row's 15-exponent window. Coding and decoding each take 1.3 s in NumPy.
+- **What separates planes from the best coders:** the exponent carries 2.69 bits of information and the fixed tag spends 4. Sign and fraction carry 7.95 bits of 8, and nothing removes them. An entropy-coded tag would take planes to about 67%. No lossless method went below 66.4%.
+- **fixdelta is lossy on weights.**
+  - A decimal step never matches bf16's binary grid. Bringing 96.5% of the weights back exact takes 5 decimals and 2-byte codes, which is 101% of bf16 (108% with the rest sent as escapes).
+  - At 3 decimals it is 60.6% of bf16, with an error of 0.29% relative RMS, about bf16's own rounding. Whether the model's answers survive that has not been measured.
+  - Plain rounding without the differences is smaller (53.4% at 3 decimals): neighbouring weights in a row are unrelated, as the values of a hidden state are.
+- **Weights compress further than hidden states** (67% of bf16 against 83% of float32). bf16 has already dropped the 16 low fraction bits, which are noise, and kept the exponent, where the redundancy is.
 
 ## Limits
 

@@ -16,3 +16,5 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.blg
+# compacted weight files (made again by weights/compact_weights.py)
+weights/*.pl16

@@ -1,4 +1,32 @@
-# fixdelta on the weights: Qwen2.5-1.5B attention
+# Our codes on the weights: Qwen2.5-1.5B attention
+
+## Comparison (all `self_attn` tensors: 154,198,016 weights, 308.4 MB as bf16)
+
+| method | MB | % of bf16 | lossless |
+|---|---|---|---|
+| bf16 as stored | 308.4 | 100% | — |
+| zstd −19 | 241.0 | 78.2% | yes |
+| **planes, ours** (4-bit exponent tag against the row's own base; `compact_weights.py`) | **231.5** | **75.1%** | **yes**, file read back bit for bit |
+| xz −9e | 222.4 | 72.1% | yes |
+| exponent and sign+fraction as two byte streams, then zstd | 207.1 | 67.2% | yes |
+| Huffman code on the exponent, sign and fraction as they are | 206.8 | 67.1% | yes |
+| adaptive arithmetic coding, best context | 204.8 | 66.4% | yes |
+| fixdelta, ours, 3 decimals | 186.9 | 60.6% | no: 12% of weights exact, error ≤ 0.0005 |
+| fixed (rounding without differences), 3 decimals | 164.8 | 53.4% | no |
+| fixdelta, 2 decimals | 157.2 | 51.0% | no: 1.2% exact, error ≤ 0.005 |
+| fixdelta, 5 decimals + escapes (its lossless form) | 333.8 | 108.2% | yes, but larger than bf16 |
+
+```
+python3 weights/compact_weights.py ../ai-ml/models/Qwen2.5-1.5B-Instruct    # -> weights/Qwen2.5-1.5B-Instruct.self_attn.pl16 (231,531,739 bytes), read back and checked
+```
+
+**planes on bf16 weights.**
+- Each weight takes one byte for sign + 7 fraction bits and a 4-bit tag for the exponent: 12 bits instead of 16. A row also has a base byte, plus an escape byte for each exponent outside the row's 15-exponent window.
+- 24,609 weights (0.016%) needed an escape.
+- The file is 75.1% of bf16. Encoding takes 1.3 s and decoding with the check 1.3 s, in NumPy.
+- The exponent carries 2.69 bits of information. The fixed 4-bit tag spends 1.3 bits a weight more than that, which is the whole gap to the 67% of an entropy-coded exponent.
+
+# fixdelta on the weights
 
 `fixdelta_weights.py` applies the wire's fixdelta code to every row of a weight matrix, the way the wire codes a
 token. Each row is the first value as float32, a decimals byte, then the differences of the values rounded to d
